@@ -5,10 +5,10 @@ import { groupPostsBySeries } from '../lib/series';
 const series = groupPostsBySeries(await getPublishedPosts());
 ---
 
-<Layout title="学习系列" description="网络安全与深度学习系列文章。">
+<Layout title="专题系列" description="网络安全与深度专题系列文章。">
   <header class="page-heading">
     <p class="eyebrow">SERIES</p>
-    <h1>学习系列</h1>
+    <h1>专题系列</h1>
     <p>各系列按章节或实验顺序编排。</p>
   </header>
   <div class="series-grid">
@@ -16,7 +16,7 @@ const series = groupPostsBySeries(await getPublishedPosts());
       <section class="series-card surface" id={group.id} aria-labelledby={`series-${group.id}`}>
         <header>
           <span class="series-symbol" aria-hidden="true">{group.icon}</span>
-          <span class="series-count">{group.posts.length} 篇笔记</span>
+          <span class="series-count">{group.posts.length} 篇文章</span>
           <h2 id={`series-${group.id}`}>{group.title}</h2>
           <p>{group.description}</p>
         </header>

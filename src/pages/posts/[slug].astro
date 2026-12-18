@@ -74,16 +74,16 @@ const formattedDate = new Intl.DateTimeFormat('zh-CN', {
 
       {seriesName && <nav class="series-navigation" aria-label="系列文章导航">
         <div class="series-navigation-heading">
-          <div><span class="section-kicker">继续阅读</span><h2>{seriesName}</h2></div>
+          <div><span class="section-kicker">系列导航</span><h2>{seriesName}</h2></div>
           <a class="series-all" href={`/series/#${post.data.series}`}>完整目录 <span aria-hidden="true">↗</span></a>
         </div>
         {(prev || next) && <div class="series-links">
           {prev ? <a class="series-link" href={`/posts/${prev.id}/`}>
             <span class="series-direction">← 上一篇</span><span class="series-name">{prev.data.title}</span>
-          </a> : <div class="series-boundary"><span class="series-direction">系列起始篇</span><span>这是系列的第一篇</span></div>}
+          </a> : <div class="series-boundary"><span class="series-direction">系列起始篇</span><span>无上一篇</span></div>}
           {next ? <a class="series-link series-link--next" href={`/posts/${next.id}/`}>
             <span class="series-direction">下一篇 →</span><span class="series-name">{next.data.title}</span>
-          </a> : <div class="series-boundary series-link--next"><span class="series-direction">已读到最新</span><span>更多笔记，正在路上</span></div>}
+          </a> : <div class="series-boundary series-link--next"><span class="series-direction">系列最新篇</span><span>无下一篇</span></div>}
         </div>}
       </nav>}
 

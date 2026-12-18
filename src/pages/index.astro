@@ -17,17 +17,17 @@ const categories = [
 <Layout title="首页" description="yyg 的技术博客，收录网络安全论文研读、组会报告与深度学习实验。" wide>
   <section class="home-hero" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="hero-eyebrow"><span class="status-dot"></span> 技术博客</p>
-      <h1 id="intro-title"><span>yyg</span> 的笔记</h1>
+      <p class="hero-eyebrow"><span class="status-dot"></span> 研究与实践</p>
+      <h1 id="intro-title"><span>yyg</span> 技术博客</h1>
       <p class="hero-lead">网络安全与深度学习</p>
-      <p class="hero-description">研究方向：智能体安全与间接提示词注入防御。<br class="desktop-break" />文章包括组会报告、论文研读与课程实验。</p>
+      <p class="hero-description">智能体安全研究、论文评述与课程实验</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#latest">最新文章 <span aria-hidden="true">↗</span></a>
-        <a class="button button-quiet" href="/posts/about/">关于我 <span aria-hidden="true">→</span></a>
+        <a class="button button-quiet" href="/posts/about/">作者简介 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-counts"><span><strong>{posts.length}</strong> 篇笔记</span><span class="count-separator"></span><span><strong>{seriesCount}</strong> 个学习系列</span></div>
+      <div class="hero-counts"><span><strong>{posts.length}</strong> 篇文章</span><span class="count-separator"></span><span><strong>{seriesCount}</strong> 个专题系列</span></div>
     </div>
-    <a class="portrait-composition" href="/posts/about/" aria-label="认识 yyg">
+    <a class="portrait-composition" href="/posts/about/" aria-label="关于作者">
       <div class="portrait-halo"></div>
       <div class="portrait-shadow"></div>
       <div class="portrait-frame glass" data-liquid-glass><img src="/avatar-yyg.jpg" alt="yyg 的头像" width="240" height="240" fetchpriority="high" /></div>
@@ -68,8 +68,8 @@ const categories = [
     <div class="posts-grid">
       {remaining.map((post) => <PostCard post={post} />)}
     </div>
-    {posts.length === 0 && <p class="empty-state surface">第一篇笔记正在路上。</p>}
+    {posts.length === 0 && <p class="empty-state surface">暂无文章。</p>}
   </section>
 
-  <section class="series-invitation surface"><div><span class="series-invitation-icon" aria-hidden="true">▤</span><div><p class="eyebrow">SERIES</p><h2>专题系列</h2><p>按课程章节或实验主题编排。</p></div></div><a class="button button-light" href="/series/">浏览学习系列 <span aria-hidden="true">↗</span></a></section>
+  <section class="series-invitation surface"><div><span class="series-invitation-icon" aria-hidden="true">▤</span><div><p class="eyebrow">SERIES</p><h2>专题系列</h2><p>按课程章节或实验主题编排。</p></div></div><a class="button button-light" href="/series/">查看全部系列 <span aria-hidden="true">↗</span></a></section>
 </Layout>

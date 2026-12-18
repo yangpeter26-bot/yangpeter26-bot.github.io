@@ -15,7 +15,7 @@ const { topic, posts } = Astro.props;
 <Layout title={topic.label} description={topic.description} wide>
   <section class="topic-page">
     <a class="back-link" href="/">← 返回首页</a>
-    <header class="topic-heading"><p class="eyebrow">EXPLORE NOTES</p><h1>{topic.label}</h1><p>{topic.description}<span>共 {posts.length} 篇笔记</span></p></header>
+    <header class="topic-heading"><p class="eyebrow">EXPLORE NOTES</p><h1>{topic.label}</h1><p>{topic.description}<span>共 {posts.length} 篇文章</span></p></header>
     <nav class="topic-switch" aria-label="笔记方向">{TOPICS.map((item) => <a href={`/topics/${item.id}/`} aria-current={topic.id === item.id ? 'page' : undefined}>{item.label}</a>)}</nav>
     <div class="posts-grid">{posts.map((post) => <PostCard post={post} />)}</div>
   </section>

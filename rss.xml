@@ -7,10 +7,10 @@
     <language>zh-CN</language>
     <atom:link href="https://yangpeter26-bot.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>组会汇报｜CaMeL 如何防御间接提示词注入</title>
+      <title>组会报告｜CaMeL 的间接提示词注入防御机制</title>
       <link>https://yangpeter26-bot.github.io/posts/camel-group-meeting/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/camel-group-meeting/</guid>
-      <description>以会议纪要中的收件人地址为例，分析 CaMeL 如何隔离任务规划与外部数据处理，以及解释器如何在发送邮件前检查数据来源和读取权限。</description>
+      <description>CaMeL 将任务规划与外部数据处理分离，由解释器跟踪数据依赖，并在工具调用前检查参数来源与访问权限。</description>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
       <category>组会</category><category>Agent 安全</category><category>Security</category>
     </item>
