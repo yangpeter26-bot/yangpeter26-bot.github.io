@@ -15,26 +15,26 @@
       <category>组会</category><category>Agent 安全</category><category>Security</category>
     </item>
 <item>
-      <title>研究生第一次组会准备：读 Task Shield</title>
+      <title>组会报告｜Task Shield 的任务一致性检查机制</title>
       <link>https://yangpeter26-bot.github.io/posts/task-shield-first-group-meeting/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/task-shield-first-group-meeting/</guid>
-      <description>准备第一次组会时，我从一个查日历的小例子出发，理解模型、工具与程序怎样配合，以及 Task Shield 怎样检查 Agent 有没有偏离用户的任务。</description>
+      <description>以日历查询为例，分析 Task Shield 对工具返回内容和待执行调用的两类检查，并比较论文报告的任务完成率、攻击成功率与延迟。</description>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <category>组会</category><category>Agent 安全</category><category>Security</category>
     </item>
 <item>
-      <title>CTF Web 进阶三题（三）—— ez_readfile：phar.gz 绕 waf + cp 参数注入</title>
+      <title>CTF Web 进阶三题（三）—— ez_readfile：文件处理与参数校验</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-advanced-3-ez-readfile/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-advanced-3-ez-readfile/</guid>
-      <description>unserialize 入口只有 52 字符，waf 又封了 phar 关键字。把 phar 压成 gzip 绕过，再用 cp 的 -L 参数注入把 root 的 flag 复制出来。</description>
+      <description>湾区杯 2025 ez_readfile 题目分析，讨论文件处理、输入校验与进程权限之间的关系。</description>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
 <item>
-      <title>CTF Web 进阶三题（二）—— EasyCleanup：session.upload_progress 打文件包含</title>
+      <title>CTF Web 进阶三题（二）—— EasyCleanup：PHP 会话与文件包含</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-advanced-2-easycleanup/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-advanced-2-easycleanup/</guid>
-      <description>file 参数只有 15 个字符，flag 路径却有 34 个。用 session.upload_progress 让 PHP 自己写出 /tmp/sess_abcde，再用 include 把它变成命令执行。</description>
+      <description>第五空间 2021 EasyCleanup 题目分析，讨论文件路径长度限制与 PHP 会话管理的关系。</description>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
@@ -42,7 +42,7 @@
       <title>CTF Web 进阶三题（一）—— Yii2 反序列化：红帽杯 2021 framework</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-advanced-1-yii2/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-advanced-1-yii2/</guid>
-      <description>Yii 2.0.32 的 about 入口直接 unserialize，用 phpggc 的 Yii2/RCE2 链拿到 eval；再靠 session 激活时机和 mod_cgi 绕过 disable_functions 读 /flag。</description>
+      <description>红帽杯 2021 framework 题目分析，讨论 Yii2 应用中的反序列化风险及运行环境的影响。</description>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
@@ -50,7 +50,7 @@
       <title>从昆明回来</title>
       <link>https://yangpeter26-bot.github.io/posts/returning-from-kunming/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/returning-from-kunming/</guid>
-      <description>写下这段时间的喜欢，也记下从昆明回来后的心情。</description>
+      <description>从九月开学到独自往返昆明，回顾一段未能如愿的感情。</description>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
       <category>随笔</category><category>生活</category>
     </item>
@@ -58,7 +58,7 @@
       <title>CTF Web 基础三题（三）—— PHP 无字母数字 RCE</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-basics-3-php-noalnum/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-basics-3-php-noalnum/</guid>
-      <description>字母、数字、_、$、@ 全被禁，反引号里的内容又是字面量。最后用 ?&gt; 退出 PHP，再靠 &lt;?= 和 glob 把命令拼出来。</description>
+      <description>分析 PHP 代码求值场景下字符过滤的局限及其对输入安全的影响。</description>
       <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
@@ -66,15 +66,15 @@
       <title>CTF Web 基础三题（二）—— Ruby open 管道命令执行</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-basics-2-ruby-open/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-basics-2-ruby-open/</guid>
-      <description>Ruby 的 open() 遇到 | 开头的字符串会执行命令；过滤挡了 / 和 ..，却没挡 | 和 &gt;。再用 ${PWD%usr*} 造出斜杠，两步读回 flag。</description>
+      <description>结合 Ruby 与 Sinatra 的文件处理逻辑，分析输入校验范围与接口语义不一致所产生的风险。</description>
       <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
 <item>
-      <title>CTF Web 基础三题（一）—— SQL 盲注：从「万能密码」到把密码问出来</title>
+      <title>CTF Web 基础三题（一）—— SQL 盲注与登录响应分析</title>
       <link>https://yangpeter26-bot.github.io/posts/ctf-web-basics-1-sqli/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/ctf-web-basics-1-sqli/</guid>
-      <description>登录框只回「成功」或「失败」，空格和常见关键字全被过滤。用 7 位二进制把密码一位一位问出来，32 个字符共 224 次请求。</description>
+      <description>以登录接口为例，分析 SQL 盲注中的响应差异、请求数量与输入校验问题。</description>
       <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>CTF</category><category>Web</category>
     </item>
@@ -82,23 +82,23 @@
       <title>《动手学深度学习》6.1 — 卷积神经网络（CNN）</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-cnn/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-cnn/</guid>
-      <description>卷积神经网络入门：为什么不用全连接层处理图片，卷积运算原理，特征图，填充与步幅，池化层。</description>
+      <description>介绍卷积核的局部响应、参数共享和多通道特征提取，分析填充、步幅及池化对特征图的影响。</description>
       <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category><category>CNN</category>
     </item>
 <item>
-      <title>LSPosed 模块开发笔记 —— 以解锁 Guitar 吉他调音 VIP 为例</title>
+      <title>LSPosed 模块开发笔记 —— Android 调音应用案例分析</title>
       <link>https://yangpeter26-bot.github.io/posts/lsposed-module-dev/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/lsposed-module-dev/</guid>
-      <description>从零开始学习 LSPosed 模块开发：Jadx 逆向分析、Xposed Hook 原理、VIP 解锁实战，附完整代码。</description>
+      <description>以 Android 调音应用为例，介绍 LSPosed 模块的项目结构、开发环境与运行机制。</description>
       <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
       <category>Android</category><category>LSPosed</category><category>逆向</category>
     </item>
 <item>
-      <title>Hermes Agent 使用教程 —— 接入小米 MiMo 大模型</title>
+      <title>Hermes Agent 桌面客户端配置与小米 MiMo 模型接入</title>
       <link>https://yangpeter26-bot.github.io/posts/hermes-agent-tutorial/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/hermes-agent-tutorial/</guid>
-      <description>从官网下载 Hermes Agent 桌面应用，接入小米 MiMo 大模型 API，像 ChatGPT 一样使用，但能操作你的电脑。</description>
+      <description>介绍 Hermes Agent 桌面客户端的安装、MiMo 模型接入、工具配置与常见问题。</description>
       <pubDate>Sat, 18 Jul 2026 00:00:00 GMT</pubDate>
       <category>Tools</category><category>AI</category><category>Hermes</category>
     </item>
@@ -106,7 +106,7 @@
       <title>《动手学深度学习》4.6 — 暂退法（Dropout）</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-dropout/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-dropout/</guid>
-      <description>d2l 4.6 节详解暂退法：训练时随机丢弃神经元防止过拟合，核心公式、代码实现、与权重衰减的对比。</description>
+      <description>推导暂退法对激活值期望的影响，比较训练与推理阶段的处理方式，并给出 PyTorch 实现。</description>
       <pubDate>Thu, 16 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category><category>正则化</category>
     </item>
@@ -114,7 +114,7 @@
       <title>《动手学深度学习》4.5 — 权重衰减</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-weight-decay/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-weight-decay/</guid>
-      <description>d2l 4.5 节详解权重衰减：防止过拟合的利器，L1 vs L2 正则化，配合代码演示，彻底理解权重衰减的原理和实现。</description>
+      <description>分析 L2 惩罚项对随机梯度下降更新过程的影响，并比较 L1 与 L2 正则化的适用场景。</description>
       <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category><category>正则化</category><category>权重衰减</category>
     </item>
@@ -122,7 +122,7 @@
       <title>《动手学深度学习》4.1 — 模型选择、欠拟合和过拟合</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-model-selection/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-model-selection/</guid>
-      <description>d2l 4.1 节详解模型选择、欠拟合和过拟合：训练误差 vs 泛化误差、验证集、K折交叉验证。配合代码演示，彻底理解这些核心概念。</description>
+      <description>通过多项式拟合实验比较欠拟合与过拟合，讨论验证集和 K 折交叉验证在模型选择中的作用。</description>
       <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category><category>机器学习</category>
     </item>
@@ -130,7 +130,7 @@
       <title>Metasploitable2 渗透学习（四）—— Tomcat 弱口令与 WAR 部署攻击</title>
       <link>https://yangpeter26-bot.github.io/posts/metasploitable2-tomcat/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/metasploitable2-tomcat/</guid>
-      <description>Tomcat Manager 弱口令登录 + 恶意 WAR 包上传获取 Shell：第一次全程手工复现，不用 Metasploit 完成完整攻击链。</description>
+      <description>分析 Tomcat 管理接口的身份认证、角色权限与应用部署之间的关系。</description>
       <pubDate>Fri, 10 Jul 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>Metasploitable2</category>
     </item>
@@ -138,15 +138,15 @@
       <title>《动手学深度学习》3.4 — Softmax 回归与分类问题</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-softmax/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-softmax/</guid>
-      <description>Softmax 回归完整详解：从线性回归到分类问题，Softmax 函数手算演示，交叉熵损失，Fashion-MNIST 数据集，从零实现与 PyTorch 简洁实现。</description>
+      <description>以 Fashion-MNIST 为例，说明 Softmax 回归的类别概率、交叉熵损失及两种 PyTorch 实现。</description>
       <pubDate>Thu, 09 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category>
     </item>
 <item>
-      <title>Metasploitable2 渗透学习（三）—— Samba 服务枚举、漏洞分析与第一次获得 Root Shell</title>
+      <title>Metasploitable2 渗透学习（三）—— Samba 服务与安全风险分析</title>
       <link>https://yangpeter26-bot.github.io/posts/metasploitable2-samba/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/metasploitable2-samba/</guid>
-      <description>Samba 3.0.20 Username Map Script 命令注入漏洞：从端口扫描、服务枚举、漏洞筛选到获得 Root Shell 的完整渗透流程。</description>
+      <description>分析 Metasploitable2 环境中的 Samba 服务配置、共享资源与版本相关的安全风险。</description>
       <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>Metasploitable2</category>
     </item>
@@ -154,7 +154,7 @@
       <title>《动手学深度学习》3.3 — 线性回归的简洁实现</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-linear-regression-concise/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-linear-regression-concise/</guid>
-      <description>使用 PyTorch 高级 API 简洁地实现线性回归：DataLoader、nn.Linear、MSELoss、optim.SGD，代码量减少 60%。</description>
+      <description>使用 PyTorch 的数据加载器、线性层和优化器实现线性回归，并与手动实现逐项比较。</description>
       <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category>
     </item>
@@ -162,7 +162,7 @@
       <title>Metasploitable2 渗透学习（二）—— Telnet 服务分析与弱口令登录</title>
       <link>https://yangpeter26-bot.github.io/posts/metasploitable2-telnet/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/metasploitable2-telnet/</guid>
-      <description>Metasploitable2 靶机 Telnet 服务分析：端口发现、明文传输原理、默认账号登录与 Shell 信息收集。</description>
+      <description>以 Metasploitable2 为实验环境，讨论 Telnet 的明文传输特性与默认凭据风险。</description>
       <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>Metasploitable2</category>
     </item>
@@ -170,7 +170,7 @@
       <title>Metasploitable2 渗透学习（一）—— vsFTPd 2.3.4 后门漏洞</title>
       <link>https://yangpeter26-bot.github.io/posts/metasploitable2-vsftpd/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/metasploitable2-vsftpd/</guid>
-      <description>Metasploitable2 靶机 vsFTPd 2.3.4 后门漏洞复现：信息收集、漏洞分析、Exploit 阅读与手工验证的完整流程记录。</description>
+      <description>本次实验未能复现 vsFTPd 2.3.4 后门。文章记录实验环境、验证过程及仍待确认的原因。</description>
       <pubDate>Mon, 06 Jul 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>Metasploitable2</category>
     </item>
@@ -178,7 +178,7 @@
       <title>《动手学深度学习》3.2 — 线性回归的从零实现</title>
       <link>https://yangpeter26-bot.github.io/posts/d2l-linear-regression/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/d2l-linear-regression/</guid>
-      <description>d2l 3.2 节从头实现线性回归：造数据、取批次、定义模型、损失函数、SGD、训练循环。逐行人话翻译。</description>
+      <description>以合成数据为例，说明线性回归的参数初始化、平方损失计算及小批量随机梯度下降过程。</description>
       <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
       <category>Deep Learning</category><category>d2l</category>
     </item>
@@ -186,7 +186,7 @@
       <title>Vulhub 漏洞复现学习笔记（一）：Redis CVE-2022-0543</title>
       <link>https://yangpeter26-bot.github.io/posts/vulhub-1/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/vulhub-1/</guid>
-      <description>Vulhub 是一个基于 Docker-Compose 的漏洞环境集合。这是系列第一篇，记录环境搭建和漏洞复现过程。</description>
+      <description>介绍 Vulhub 的容器环境与 Docker 网络配置，并结合 Redis CVE-2022-0543 讨论软件打包与运行环境对安全性的影响。</description>
       <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
       <category>Security</category><category>Vulhub</category>
     </item>

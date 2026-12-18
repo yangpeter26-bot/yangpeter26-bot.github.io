@@ -2,12 +2,12 @@
 title: "《动手学深度学习》3.2 — 线性回归的从零实现"
 date: "2026-06-23"
 tags: ["Deep Learning", "d2l"]
-excerpt: "d2l 3.2 节从头实现线性回归：造数据、取批次、定义模型、损失函数、SGD、训练循环。逐行人话翻译。"
+excerpt: "以合成数据为例，说明线性回归的参数初始化、平方损失计算及小批量随机梯度下降过程。"
 series: "d2l"
 seriesOrder: 1
 ---
 
-以下是 d2l 3.2 节逐行翻译，对照 Jupyter Notebook 食用。
+本节根据《动手学深度学习》第 3.2 节实现线性回归，依次介绍样本生成、模型定义、梯度计算与参数更新。
 
 ## 代码框 1：导入
 
@@ -18,13 +18,13 @@ import torch                          # 深度学习核心库
 from d2l import torch as d2l          # 书自带工具包
 ```
 
-## 代码框 2：造假数据
+## 代码框 2：生成合成数据
 
 ```python
 def synthetic_data(w, b, num_examples):
 ```
 
-定义函数，功能：根据 w 和 b 生成数据
+根据给定权重和偏置生成特征矩阵与标签。
 
 ```python
     X = torch.normal(0, 1, (num_examples, len(w)))
@@ -36,13 +36,13 @@ def synthetic_data(w, b, num_examples):
     y = X @ w + b
 ```
 
-`@` 是矩阵乘法。`X` 是 1000×2，`w` 是 2×1 → 结果 1000×1。就是：第 1 个特征 × w1 + 第 2 个特征 × w2，再加 b。**这条就是 y = 4x₁ − 3x₂ + 2，但我们假装不知道。**
+`X @ w` 计算各样本特征向量与权重向量的点积。
 
 ```python
     y += torch.normal(0, 0.01, y.shape)
 ```
 
-给 y 加一点随机噪音，模拟现实中的数据误差 — 真实的房价不可能完美符合公式嘛。
+在标签中加入随机噪声，以模拟观测误差。
 
 ```python
     return X, y.reshape((-1, 1))
@@ -63,7 +63,7 @@ print(f'X: {X.shape}, y: {y.shape}')   # X是(1000,2), y是(1000,1)
 def data_iter(X, y, batch_size):
 ```
 
-每次从全部数据里取一小批出来。
+每次迭代从训练集中选取一个小批量。
 
 ```python
     n = len(X)                          # 总共有多少条数据（1000）
@@ -82,13 +82,13 @@ def data_iter(X, y, batch_size):
             indices[i: i + batch_size])     # 取第i到第i+10个下标
 ```
 
-`indices[0:10]` = 洗牌后的前 10 个索引。
+`indices[0:10]` 取随机排列后的前 10 个索引。
 
 ```python
         yield X[batch_idx], y[batch_idx]    # 返回这一批的X和y
 ```
 
-`yield` = 返回一批数据，下次调用时从这继续，不是一次性返回全部，而是一批一批给。
+生成器通过 `yield` 返回当前批次，下次迭代时从暂停处继续执行。
 
 ```python
 batch_size = 10       # 每批10条
@@ -100,13 +100,13 @@ batch_size = 10       # 每批10条
 w = torch.normal(0, 0.01, size=(2, 1), requires_grad=True)
 ```
 
-随机生成一个 2 行 1 列的 w，值接近 0。`requires_grad=True` = **告诉 PyTorch：这个变量的梯度要帮我算**。
+权重初始化为接近零的随机列向量，形状为 (2, 1)。设置 `requires_grad=True` 后，PyTorch 会跟踪相关运算以计算梯度。
 
 ```python
 b = torch.zeros(1, requires_grad=True)
 ```
 
-b 初始化为 0，也要求梯度。
+偏置初始化为 0，并启用梯度计算。
 
 ## 代码框 5：定义模型
 
@@ -115,7 +115,7 @@ def linreg(X, w, b):
     return X @ w + b
 ```
 
-线性回归就是：输入 × 权重 + 偏置。`X @ w` = 矩阵乘法，等价于每行和 w 做点积。
+线性模型通过 `X @ w + b` 计算预测值。
 
 ## 代码框 6：定义损失函数
 
@@ -124,7 +124,7 @@ def squared_loss(y_pred, y):
     return ((y_pred - y) ** 2) / 2
 ```
 
-预测值减真实值，平方，除以 2。
+单个样本的损失定义为预测值与观测值之差的平方除以 2。
 
 ## 代码框 7：定义更新函数
 
@@ -138,7 +138,7 @@ sgd = 随机梯度下降，params 是要更新的参数（w 和 b）。
     with torch.no_grad():
 ```
 
-下面操作不需要算梯度（因为我们在手动更新参数，不需要自动追踪）。
+手动更新参数时关闭梯度跟踪，避免将更新操作纳入计算图。
 
 ```python
         for param in params:
@@ -151,7 +151,7 @@ sgd = 随机梯度下降，params 是要更新的参数（w 和 b）。
             param.grad.zero_()
 ```
 
-梯度清零。不清的话下次会叠加，就错了。
+每批更新后将梯度清零，避免与下一批的梯度累加。
 
 ```python
 lr = 0.03           # 学习率：每次调整的步长
@@ -163,19 +163,17 @@ lr = 0.03           # 学习率：每次调整的步长
 num_epochs = 3      # 把全部数据看3遍
 ```
 
-epoch = 一轮 = 把所有数据学一遍。
+一个训练轮次（epoch）对应对训练集的一次完整遍历。
 
 ```python
 for epoch in range(num_epochs):
 ```
 
-循环 3 次，每轮把所有数据学一遍。
+本例训练 3 轮，每批包含 10 个样本。
 
 ```python
     for X_batch, y_batch in data_iter(X, y, batch_size):
 ```
-
-每次拿 10 条数据。
 
 ```python
         loss = squared_loss(linreg(X_batch, w, b), y_batch)
@@ -188,7 +186,7 @@ for epoch in range(num_epochs):
         loss.sum().backward()
 ```
 
-`loss.sum()` = 把 10 条数据的误差加一起。`backward()` = **自动算 w 和 b 的梯度**。
+`loss.sum()` 汇总批次损失，`backward()` 计算损失对权重和偏置的梯度。
 
 ```python
         sgd([w, b], lr)
@@ -202,14 +200,14 @@ for epoch in range(num_epochs):
         print(f'第 {epoch+1} 轮, 总损失: {total_loss.mean():.4f}')
 ```
 
-训练完一轮后，用全部数据算一次总误差，看看进步了没。
+每轮结束后，在完整训练集上计算损失，观察收敛情况。
 
 ```python
 print(f'\n训练出的 w: {w.tolist()}, 真实的 w: {true_w.tolist()}')
 print(f'训练出的 b: {b.item():.4f},  真实的 b: {true_b}')
 ```
 
-最后打印：我们学到的 w, b 和真实的 w, b 对比。
+训练结束后，比较估计参数与数据生成参数。
 
 ## 流程图
 

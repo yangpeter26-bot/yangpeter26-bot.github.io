@@ -1,8 +1,8 @@
 ---
-title: "CTF Web 进阶三题（三）—— ez_readfile：phar.gz 绕 waf + cp 参数注入"
+title: "CTF Web 进阶三题（三）—— ez_readfile：文件处理与参数校验"
 date: "2026-10-25"
 tags: ["Security", "CTF", "Web"]
-excerpt: "unserialize 入口只有 52 字符，waf 又封了 phar 关键字。把 phar 压成 gzip 绕过，再用 cp 的 -L 参数注入把 root 的 flag 复制出来。"
+excerpt: "湾区杯 2025 ez_readfile 题目分析，讨论文件处理、输入校验与进程权限之间的关系。"
 series: "ctf-web-advanced"
 seriesOrder: 3
 ---
@@ -83,7 +83,7 @@ else{
 ?>
 ```
 
-## 二、分诊
+## 二、初步分析
 
 三个关键事实：
 
@@ -107,7 +107,7 @@ POST /
 
 能读到 `/etc/passwd`，说明 include 通道成立。
 
-## 三、卡点：/flag 读不了
+## 三、文件访问限制
 
 ```http
 0=/flag
@@ -129,7 +129,7 @@ include(/flag): failed to open stream: Permission denied
 
 ## 四、phar + gzip：绕过 waf 写马
 
-### 4.1 为什么直接写 phar 不行
+### 4.1 文件格式限制
 
 正常思路是 `mode=w` 写一个 phar（stub 里放马），再 `mode=r` 包含触发。但 waf 把关键字符串全 ban 了：
 
@@ -296,7 +296,7 @@ flag：
 NSSCTF{6588c919-c331-438c-a1b5-3b31c1f322da}
 ```
 
-## 八、踩坑
+## 八、问题记录
 
 | # | 现象 | 原因 | 解决 |
 |---|---|---|---|

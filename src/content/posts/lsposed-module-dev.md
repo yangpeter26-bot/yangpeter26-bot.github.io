@@ -1,13 +1,11 @@
 ---
-title: "LSPosed 模块开发笔记 —— 以解锁 Guitar 吉他调音 VIP 为例"
+title: "LSPosed 模块开发笔记 —— Android 调音应用案例分析"
 date: "2026-07-21"
 tags: ["Android", "LSPosed", "逆向"]
-excerpt: "从零开始学习 LSPosed 模块开发：Jadx 逆向分析、Xposed Hook 原理、VIP 解锁实战，附完整代码。"
+excerpt: "以 Android 调音应用为例，介绍 LSPosed 模块的项目结构、开发环境与运行机制。"
 ---
 
-# LSPosed 模块开发笔记 —— 以解锁 Guitar吉他调音 VIP 为例
-
-## 一、项目背景
+## 一、案例背景
 
 目标 App：Guitar吉他调音（`com.rr.guitartuner`，版本 1.4.5）  
 目的：解锁 VIP 高级功能  

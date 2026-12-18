@@ -2,7 +2,7 @@
 title: "Vulhub 漏洞复现学习笔记（一）：Redis CVE-2022-0543"
 date: "2026-06-23"
 tags: ["Security", "Vulhub"]
-excerpt: "Vulhub 是一个基于 Docker-Compose 的漏洞环境集合。这是系列第一篇，记录环境搭建和漏洞复现过程。"
+excerpt: "介绍 Vulhub 的容器环境与 Docker 网络配置，并结合 Redis CVE-2022-0543 讨论软件打包与运行环境对安全性的影响。"
 series: "vulhub"
 seriesOrder: 1
 ---
@@ -14,11 +14,11 @@ seriesOrder: 1
 
 ## 一、学习背景
 
-为了系统学习网络安全中的漏洞原理与漏洞利用，我决定采用 **Vulhub** 作为漏洞复现平台。
+本系列采用 Vulhub 管理实验环境。
 
-相比直接在真实服务器部署漏洞环境，Vulhub 基于 Docker 构建漏洞环境，每一个漏洞都是一个独立的容器，既方便部署，也不会污染宿主机环境，非常适合作为网络安全学习平台。
+Vulhub 使用 Docker Compose 描述服务及其依赖，便于按统一配置部署与清理实验环境。
 
-本次选择的第一个漏洞为 **Redis CVE-2022-0543**，主要原因有以下几点：
+首篇选取 Redis CVE-2022-0543，主要考虑以下因素。
 
 - 漏洞环境简单
 - Docker 配置容易理解
@@ -26,11 +26,11 @@ seriesOrder: 1
 - 可以理解 Redis Lua 沙箱机制
 - 能够完整体验一次真实 RCE 漏洞利用过程
 
-## 二、Docker 基础知识学习
+## 二、Docker 基本概念
 
 在正式复现漏洞之前，首先学习了 Docker 的几个基础概念。
 
-### 1. Docker 是什么？
+### 1. Docker 概述
 
 Docker 是一种轻量级容器技术，可以将应用程序及其运行环境一起打包成一个容器，实现一次构建，到处运行。
 
@@ -86,7 +86,7 @@ services:
 
 其含义如下：创建一个 Redis 服务，使用 vulhub/redis:5.0.7 镜像，将宿主机 6379 端口映射到容器 6379 端口。Docker 根据该配置即可自动完成漏洞环境部署。
 
-## 三、Docker 网络理解
+## 三、Docker 网络模型
 
 第一次学习 Docker 时，最困惑的问题就是：**为什么访问 Kali 的 6379，实际上访问的是 Docker 里面的 Redis？**
 

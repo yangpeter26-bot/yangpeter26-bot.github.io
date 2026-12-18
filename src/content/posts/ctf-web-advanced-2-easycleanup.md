@@ -1,8 +1,8 @@
 ---
-title: "CTF Web 进阶三题（二）—— EasyCleanup：session.upload_progress 打文件包含"
+title: "CTF Web 进阶三题（二）—— EasyCleanup：PHP 会话与文件包含"
 date: "2026-10-25"
 tags: ["Security", "CTF", "Web"]
-excerpt: "file 参数只有 15 个字符，flag 路径却有 34 个。用 session.upload_progress 让 PHP 自己写出 /tmp/sess_abcde，再用 include 把它变成命令执行。"
+excerpt: "第五空间 2021 EasyCleanup 题目分析，讨论文件路径长度限制与 PHP 会话管理的关系。"
 series: "ctf-web-advanced"
 seriesOrder: 2
 ---
@@ -60,7 +60,7 @@ function checkNums($var){
 1. `mode=eval` → `eval($shell)`，但 `$shell` 有长度 + 黑名单 + 字母数字数量三重限制。
 2. `file=...` → `include $_GET['file']`，只有长度 + 黑名单，**没有字母数字限制**。
 
-## 二、两条路的预算表
+## 二、方案与长度限制
 
 ### 2.1 eval 分支
 
@@ -104,9 +104,9 @@ flag_is_here_not_are_but_you_find
 
 **两条路都读不了它**——如果你把它当成「要直接包含的目标」，这题就死在这了。
 
-> 我第一次做这题就死在这，最后错误地得出「环境不可解」的结论。实际上这题的目标**根本不是直接读这个文件**，而是先拿到代码执行，再 `cat` 它。
+> 初次分析将单一方案的失败误判为环境问题。现有证据不足以支持这一判断。
 
-## 四、正确思路：自己造一个 15 字符以内的可控文件
+## 四、文件名长度约束
 
 `include` 的长度限制约束的是**路径长度**，不是「只能包含已有文件」。只要能在服务器上写一个路径 ≤15 字符、内容可控的文件，就能拿 shell。
 
@@ -269,7 +269,7 @@ def read(session):
 
 原理：`cleanup=On` 时上传一结束进度数据就被删，只能在「还在上传」的窗口里包含到文件。上传大文件 + 多线程反复读，命中窗口即可。
 
-## 八、踩坑记录
+## 八、问题记录
 
 | # | 现象 | 原因 | 解决 |
 |---|---|---|---|
@@ -279,7 +279,7 @@ def read(session):
 | 4 | `cleanup=On` 时偶尔成功 | 条件竞争 | 多线程 + 持续重试 |
 | 5 | 想直接 `?file=/flag` | 服务器上根本没有 `/flag` | 先 `ls /` 确认真实文件名 |
 
-## 九、这道题真正教的东西
+## 九、案例小结
 
 **「include 长度受限」不等于「只能包含已知的短文件」。**
 
@@ -294,7 +294,7 @@ def read(session):
 
 本题 `save_path=/tmp` + `sess_` 前缀 + 5 字符 sid，刚好凑出 15 字符，是出题人精心设计的。
 
-## 十、和另外两题的关系
+## 十、关联案例
 
 - 和 [PHP 无字母数字 RCE](/posts/ctf-web-basics-3-php-noalnum/) 一样，都是「**在限制里找替代路径**」：那题是用符号拼出字母，这题是用短路径绕过长路径。
 - 和 [Yii2 反序列化](/posts/ctf-web-advanced-1-yii2/) 一样，最后都要落到「拿代码执行 → 读 flag」，中间的限制只是障碍。

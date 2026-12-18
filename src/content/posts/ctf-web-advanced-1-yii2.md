@@ -2,7 +2,7 @@
 title: "CTF Web 进阶三题（一）—— Yii2 反序列化：红帽杯 2021 framework"
 date: "2026-10-25"
 tags: ["Security", "CTF", "Web"]
-excerpt: "Yii 2.0.32 的 about 入口直接 unserialize，用 phpggc 的 Yii2/RCE2 链拿到 eval；再靠 session 激活时机和 mod_cgi 绕过 disable_functions 读 /flag。"
+excerpt: "红帽杯 2021 framework 题目分析，讨论 Yii2 应用中的反序列化风险及运行环境的影响。"
 series: "ctf-web-advanced"
 seriesOrder: 1
 ---
@@ -13,7 +13,7 @@ seriesOrder: 1
 
 ---
 
-## 一、题目长什么样
+## 一、题目背景
 
 附件是一个完整的 Yii2 应用（`1166_5dac...zip`），解压后是标准的 `basic` 模板：
 
@@ -90,7 +90,7 @@ yii\web\DbSession::close()                     web/DbSession.php:149
             └─ eval("return {$this->expression};")
 ```
 
-关键源码（照抄，方便以后对照）：
+相关代码节选：
 
 ```php
 // db/BatchQueryResult.php:89
@@ -126,7 +126,7 @@ protected function generateDependencyData($cache)
 }
 ```
 
-## 五、为什么 GET 打不通：session 必须已激活
+## 五、GET 请求与会话状态
 
 这是这题最坑的地方，也是 wp 里没写的。
 
@@ -268,7 +268,7 @@ ctfhub{5143a344f0677f681e84d1ce}
 
 注意：CGI 以 **www-data** 运行，`id` 也是 www-data，但 `/readflag` 能出 flag——因为真正提权的是它调用的 `tac`。
 
-## 八、踩过的坑（按时间顺序）
+## 八、问题记录
 
 | # | 现象 | 原因 | 解决 |
 |---|---|---|---|
@@ -294,7 +294,7 @@ ctfhub{5143a344f0677f681e84d1ce}
 5. GET /pwn/pwn.sh  → flag
 ```
 
-## 十、检查清单（下次遇到框架反序列化）
+## 十、案例复核
 
 1. 框架 + 版本 → 先查 CVE / `phpggc -l`
 2. 有没有 `__destruct` / `__wakeup` 入口？

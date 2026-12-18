@@ -2,7 +2,7 @@
 title: "CTF Web 基础三题（二）—— Ruby open 管道命令执行"
 date: "2026-10-23"
 tags: ["Security", "CTF", "Web"]
-excerpt: "Ruby 的 open() 遇到 | 开头的字符串会执行命令；过滤挡了 / 和 ..，却没挡 | 和 >。再用 ${PWD%usr*} 造出斜杠，两步读回 flag。"
+excerpt: "结合 Ruby 与 Sinatra 的文件处理逻辑，分析输入校验范围与接口语义不一致所产生的风险。"
 series: "ctf-web-basics"
 seriesOrder: 2
 ---
@@ -10,7 +10,7 @@ seriesOrder: 2
 > 题目环境：Ruby 2.7.4 + Sinatra，附件里只有一个 `app.rb`。
 > 最终 flag：`ctfhub{7f6fe3eef56c600e0d06e794}`
 
-## 一、一句话考点
+## 一、考查内容
 
 **Ruby 的 `open()` 遇到以 `|` 开头的字符串会当命令执行；过滤只挡了 `/` 和 `..`，却没挡 `|` 和 `>`。**
 
@@ -97,7 +97,7 @@ file=|id>o.png
 - 整串以 `.png` 结尾 → 正则通过
 - 没有 `/`、没有 `..` → 另外两条也通过
 
-## 五、没有回显怎么办
+## 五、响应内容分析
 
 `open(file, 'r').read` 的返回值会被 base64 编码进响应，所以**只要有回显就直接读**；但命令的输出被我们重定向走了，`read` 读到的是空。
 
@@ -154,7 +154,7 @@ run('ls${IFS}${PWD%usr*}')                  # 根目录 → flag_20526
 run('cat${IFS}${PWD%usr*}flag_20526')       # ctfhub{7f6fe3eef56c600e0d06e794}
 ```
 
-## 八、踩过的坑
+## 八、问题记录
 
 **PowerShell 的 here-string 会插值 `$`。**
 
@@ -179,7 +179,7 @@ raise 'not png' unless File.binread(full, 8) == "\x89PNG\r\n\x1a\n"
 
 核心：**`open` / `send` / `eval` / `system` 这类「万能函数」，永远不要直接吃用户输入。**
 
-## 十、迁移：同类题怎么认
+## 十、同类案例的特点
 
 | 语言 | 危险写法 | 触发条件 |
 |---|---|---|

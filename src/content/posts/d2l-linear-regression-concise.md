@@ -2,7 +2,7 @@
 title: "《动手学深度学习》3.3 — 线性回归的简洁实现"
 date: "2026-07-07"
 tags: ["Deep Learning", "d2l"]
-excerpt: "使用 PyTorch 高级 API 简洁地实现线性回归：DataLoader、nn.Linear、MSELoss、optim.SGD，代码量减少 60%。"
+excerpt: "使用 PyTorch 的数据加载器、线性层和优化器实现线性回归，并与手动实现逐项比较。"
 series: "d2l"
 seriesOrder: 2
 ---
@@ -16,9 +16,9 @@ from torch.utils import data
 from d2l import torch as d2l
 ```
 
-比 3.2 节多了 `torch.utils.data`，用来做自动分批加载。
+通过 `torch.utils.data` 组织数据集并按批次加载样本。
 
-## 代码框 2：造假数据
+## 代码框 2：生成合成数据
 
 ```python
 true_w = torch.tensor([2, -3.4])
@@ -26,7 +26,7 @@ true_b = 4.2
 features, labels = d2l.synthetic_data(true_w, true_b, 1000)
 ```
 
-和 3.2 节一样，造 1000 条数据，真实公式 y = 2x₁ − 3.4x₂ + 4.2。
+沿用第 3.2 节的数据生成过程，依据 y = 2x₁ − 3.4x₂ + 4.2 生成 1,000 个样本并加入随机噪声。
 
 ## 代码框 3：用 DataLoader 取数据
 
@@ -44,7 +44,7 @@ batch_size = 10
 data_iter = load_array((features, labels), batch_size)
 ```
 
-3.2 节自己写了 `data_iter` 函数（洗牌 + yield），这里一行搞定。
+`DataLoader` 负责打乱样本顺序并生成小批量数据，对应第 3.2 节手动实现的 `data_iter`。
 
 ## 代码框 4：定义模型
 
@@ -63,7 +63,7 @@ net[0].weight.data.normal_(0, 0.01)
 net[0].bias.data.fill_(0)
 ```
 
-`net[0]` 访问第一层，`.weight.data` 拿权重数据，`.normal_(0, 0.01)` 用正态分布填充。下划线 `_` 结尾 = 原地操作，直接改原张量。
+`net[0]` 表示第一层。`normal_(0, 0.01)` 使用均值为 0、标准差为 0.01 的正态分布原地初始化权重。
 
 ## 代码框 6：定义损失函数
 
@@ -71,7 +71,7 @@ net[0].bias.data.fill_(0)
 loss = nn.MSELoss()
 ```
 
-均方误差，公式 loss = mean((ŷ − y)²)。3.2 节自己写的没除以 n，这个默认取平均。
+`MSELoss` 默认对平方误差取平均值。第 3.2 节的实现则返回每个样本的平方误差的一半。
 
 ## 代码框 7：定义优化器
 
@@ -79,7 +79,7 @@ loss = nn.MSELoss()
 trainer = torch.optim.SGD(net.parameters(), lr=0.03)
 ```
 
-SGD 优化器，自动管理 `net` 里所有参数。3.2 节要手动 `sgd([w, b], lr)`，这里 `trainer.step()` 一行搞定。
+SGD 优化器管理网络参数。调用 `trainer.step()` 时，优化器依据当前梯度更新参数。
 
 ## 代码框 8：训练
 
@@ -97,7 +97,7 @@ for epoch in range(num_epochs):
 ```
 
 和 3.2 节对比：
-- `net(X)` 不用手动传 w, b
+- `net(X)` 直接使用线性层保存的权重和偏置。
 - `trainer.zero_grad()` 替代 `param.grad.zero_()`
 - `trainer.step()` 替代手动 `param -= lr * grad`
 
@@ -111,9 +111,9 @@ b = net[0].bias.data
 print('b的估计误差：', true_b - b)
 ```
 
-输出误差接近 0，说明学到了正确答案。
+将估计参数与生成数据时使用的参数比较，差值越接近零，估计结果越接近设定值。
 
-## 3.2 vs 3.3 总结
+## 手动实现与框架接口对照
 
 | 组件 | 3.2 从零开始 | 3.3 简洁实现 |
 |------|-------------|-------------|
@@ -123,4 +123,4 @@ print('b的估计误差：', true_b - b)
 | 优化器 | 手写 sgd() | optim.SGD |
 | 代码量 | ~29 行 | ~12 行 |
 
-3.2 节理解原理，3.3 节提高效率，两个都要会。
+两种实现采用相同的线性模型，主要区别在于批次生成、参数管理与梯度更新的实现方式。
