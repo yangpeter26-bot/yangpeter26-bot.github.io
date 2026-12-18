@@ -3,10 +3,10 @@ import { site } from '../config/site';
 ---
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-identity"><a href="/">{site.name}<span aria-hidden="true">.</span></a><p>在这里，留下一点思考。</p></div>
+    <div class="footer-identity"><a href="/">{site.name}<span aria-hidden="true">.</span></a><p>技术博客</p></div>
     <div class="footer-end">
       <nav class="footer-links" aria-label="联系与订阅"><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="/rss.xml">RSS</a><a href={`mailto:${site.email}`}>联系</a></nav>
-      <p>© {new Date().getFullYear()} {site.name}<span class="footer-dot" aria-hidden="true">·</span>记录，学习，继续向前。</p>
+      <p>© {new Date().getFullYear()} {site.name}</p>
     </div>
   </div>
 </footer>

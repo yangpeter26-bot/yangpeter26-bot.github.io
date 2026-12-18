@@ -8,21 +8,21 @@ const posts = await getPublishedPosts();
 const [latest, ...remaining] = posts;
 const seriesCount = new Set(posts.map((post) => post.data.series).filter(Boolean)).size;
 const categories = [
-  { label: '深度学习', tone: 'violet', description: '从原理到实现', count: posts.filter((post) => getTopic(post).tone === 'violet').length },
-  { label: '安全与探索', tone: 'blue', description: '在实践里理解', count: posts.filter((post) => getTopic(post).tone === 'blue').length },
-  { label: '工具与实践', tone: 'mint', description: '记录好用的工具', count: posts.filter((post) => getTopic(post).tone === 'mint').length },
+  { label: '深度学习', tone: 'violet', description: '模型原理与实现', count: posts.filter((post) => getTopic(post).tone === 'violet').length },
+  { label: '网络安全', tone: 'blue', description: '论文研读与实验', count: posts.filter((post) => getTopic(post).tone === 'blue').length },
+  { label: '工具与实践', tone: 'mint', description: '配置与使用', count: posts.filter((post) => getTopic(post).tone === 'mint').length },
 ];
 ---
 
-<Layout title="首页" description="yyg 的个人博客，记录安全实践、深度学习与日常工具的探索。" wide>
+<Layout title="首页" description="yyg 的技术博客，收录网络安全论文研读、组会报告与深度学习实验。" wide>
   <section class="home-hero" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="hero-eyebrow"><span class="status-dot"></span> 学习 · 记录 · 分享</p>
-      <h1 id="intro-title">你好，我是 <span>yyg<span class="hero-period">.</span></span></h1>
-      <p class="hero-lead">把学到的，变成自己的。</p>
-      <p class="hero-description">这里记录安全实践、深度学习与日常工具的探索。<br class="desktop-break" />从一个问题开始，把过程和思考留在这里。</p>
+      <p class="hero-eyebrow"><span class="status-dot"></span> 技术博客</p>
+      <h1 id="intro-title"><span>yyg</span> 的笔记</h1>
+      <p class="hero-lead">网络安全与深度学习</p>
+      <p class="hero-description">研究方向：智能体安全与间接提示词注入防御。<br class="desktop-break" />文章包括组会报告、论文研读与课程实验。</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#latest">开始阅读 <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="#latest">最新文章 <span aria-hidden="true">↗</span></a>
         <a class="button button-quiet" href="/posts/about/">关于我 <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-counts"><span><strong>{posts.length}</strong> 篇笔记</span><span class="count-separator"></span><span><strong>{seriesCount}</strong> 个学习系列</span></div>
@@ -31,7 +31,7 @@ const categories = [
       <div class="portrait-halo"></div>
       <div class="portrait-shadow"></div>
       <div class="portrait-frame glass" data-liquid-glass><img src="/avatar-yyg.jpg" alt="yyg 的头像" width="240" height="240" fetchpriority="high" /></div>
-      <span class="portrait-label glass" data-liquid-glass><span class="portrait-label-dot"></span> 保持好奇，慢慢积累。</span>
+      <span class="portrait-label glass" data-liquid-glass><span class="portrait-label-dot"></span> 关于作者</span>
     </a>
   </section>
 
@@ -71,5 +71,5 @@ const categories = [
     {posts.length === 0 && <p class="empty-state surface">第一篇笔记正在路上。</p>}
   </section>
 
-  <section class="series-invitation surface"><div><span class="series-invitation-icon" aria-hidden="true">▤</span><div><p class="eyebrow">STEP BY STEP</p><h2>把零散的知识，连成一条线。</h2><p>按系列阅读，一步一步理解。</p></div></div><a class="button button-light" href="/series/">浏览学习系列 <span aria-hidden="true">↗</span></a></section>
+  <section class="series-invitation surface"><div><span class="series-invitation-icon" aria-hidden="true">▤</span><div><p class="eyebrow">SERIES</p><h2>专题系列</h2><p>按课程章节或实验主题编排。</p></div></div><a class="button button-light" href="/series/">浏览学习系列 <span aria-hidden="true">↗</span></a></section>
 </Layout>

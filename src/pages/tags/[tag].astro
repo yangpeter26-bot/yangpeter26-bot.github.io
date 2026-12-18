@@ -13,9 +13,9 @@ const { tag, posts } = Astro.props;
 <Layout title={`${tag} · 标签`} description={`yyg 关于 ${tag} 的学习记录。`}>
   <header class="page-heading">
     <a class="back-link" href="/archive/">← 全部文章</a>
-    <p class="eyebrow">按兴趣，继续探索</p>
+    <p class="eyebrow">TAG</p>
     <h1><span>#</span> {tag}</h1>
-    <p>这个标签下共有 {posts.length} 篇笔记。</p>
+    <p>共 {posts.length} 篇笔记。</p>
   </header>
   <div class="tag-posts surface">
     {posts.map((post) => (

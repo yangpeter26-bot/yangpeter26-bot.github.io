@@ -12,9 +12,9 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) =
 
 <Layout title="文章归档" description="yyg 的全部学习笔记，按时间与标签查找。">
   <header class="page-heading">
-    <p class="eyebrow">写下的每一步</p>
-    <h1>文章归档<span>。</span></h1>
-    <p>慢慢积累，也随时回来。这里收录了 {posts.length} 篇学习笔记。</p>
+    <p class="eyebrow">ARCHIVE</p>
+    <h1>文章归档</h1>
+    <p>共 {posts.length} 篇文章，按发布日期倒序排列。</p>
   </header>
   <nav class="tag-filter" aria-label="按标签浏览">
     <a class="all-tags" href="/archive/" aria-current="page">全部文章 <span>{posts.length}</span></a>

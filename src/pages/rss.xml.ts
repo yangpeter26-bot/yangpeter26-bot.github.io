@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ site }) => {
   <channel>
     <title>yyg 的笔记</title>
     <link>${escapeXml(siteUrl.href)}</link>
-    <description>记录技术探索、学习笔记与项目实践。</description>
+    <description>网络安全与深度学习论文研读、组会报告及实验笔记。</description>
     <language>zh-CN</language>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
     ${items}

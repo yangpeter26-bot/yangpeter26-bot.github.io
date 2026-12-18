@@ -5,11 +5,11 @@ import { groupPostsBySeries } from '../lib/series';
 const series = groupPostsBySeries(await getPublishedPosts());
 ---
 
-<Layout title="学习系列" description="把零散笔记串起来，按顺序阅读 yyg 的安全与深度学习系列。">
+<Layout title="学习系列" description="网络安全与深度学习系列文章。">
   <header class="page-heading">
-    <p class="eyebrow">连接知识的线索</p>
-    <h1>循序渐进<span>。</span></h1>
-    <p>把一个主题慢慢学透。选择一个系列，从第一篇开始。</p>
+    <p class="eyebrow">SERIES</p>
+    <h1>学习系列</h1>
+    <p>各系列按章节或实验顺序编排。</p>
   </header>
   <div class="series-grid">
     {series.map((group) => (

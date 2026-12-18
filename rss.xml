@@ -3,10 +3,18 @@
   <channel>
     <title>yyg 的笔记</title>
     <link>https://yangpeter26-bot.github.io/</link>
-    <description>记录技术探索、学习笔记与项目实践。</description>
+    <description>网络安全与深度学习论文研读、组会报告及实验笔记。</description>
     <language>zh-CN</language>
     <atom:link href="https://yangpeter26-bot.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>组会汇报｜CaMeL 如何防御间接提示词注入</title>
+      <link>https://yangpeter26-bot.github.io/posts/camel-group-meeting/</link>
+      <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/camel-group-meeting/</guid>
+      <description>以会议纪要中的收件人地址为例，分析 CaMeL 如何隔离任务规划与外部数据处理，以及解释器如何在发送邮件前检查数据来源和读取权限。</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <category>组会</category><category>Agent 安全</category><category>Security</category>
+    </item>
+<item>
       <title>研究生第一次组会准备：读 Task Shield</title>
       <link>https://yangpeter26-bot.github.io/posts/task-shield-first-group-meeting/</link>
       <guid isPermaLink="true">https://yangpeter26-bot.github.io/posts/task-shield-first-group-meeting/</guid>
