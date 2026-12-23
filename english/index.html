@@ -228,16 +228,21 @@ body:not(.easy) .hero-eyebrow{margin-bottom:4px}
 #mock .jumpMock.unanswered{background:#e4e8ee;color:#525d6c}
 #mock .jumpMock.yes{background:#18755f;color:white}
 #mock .mockErrors{font-weight:600;margin:8px 0}
+button[data-width-label]:not([data-width-label=""]){
+ position:relative;padding-top:37px !important;
+}
+button[data-width-label]:not([data-width-label=""])::after{
+ content:attr(data-width-label);position:absolute;top:7px;left:13px;
+ background:#ffdc78;color:#462d00;border-radius:7px;padding:1px 10px;
+ font:700 14px/21px system-ui;pointer-events:none;
+}
 @media (max-width:760px), (pointer:coarse){
- button[data-width-label]::after{
-  content:attr(data-width-label);display:block;height:18px;clear:both;pointer-events:none;
-  font:600 12px/18px system-ui;text-align:right;margin-top:5px;
-  padding-left:0;color:var(--blue);
-  background:linear-gradient(to right,currentColor var(--english-width),color-mix(in srgb,currentColor 15%,transparent) 0) left center / calc(100% - 60px) 4px no-repeat;
+ button[data-width-label]{
+  padding-bottom:21px !important;
+  background-image:linear-gradient(to right,currentColor var(--english-width),transparent 0) !important;
+  background-position:center bottom 8px !important;background-size:calc(100% - 32px) 3px !important;
+  background-repeat:no-repeat !important;
  }
- button.yes[data-width-label]::after{color:white}
- #qItems .yes[data-width-label]::after,#mock .chosenMock[data-width-label]::after{color:#1358a4}
- button.no[data-width-label]::after{color:#962f32}
 }
 </style>
 <body><div class="bg-ambient bg-ambient-1"></div><div class="bg-ambient bg-ambient-2"></div>
