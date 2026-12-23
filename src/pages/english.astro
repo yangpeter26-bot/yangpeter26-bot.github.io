@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import practice from '../english/practice.html?raw';
+import '../english/practice.css';
+---
+<Layout title="英语练习" description="研究生英语听力速记、题库练习与听力模考。">
+
+  <header class="page-heading">
+    <p class="eyebrow">ENGLISH</p>
+    <h1>英语练习</h1>
+    <p>听力、词汇、阅读与翻译，进度自动保存在本机。</p>
+  </header>
+  <english-practice id="study">
+    <nav class="modes" aria-label="练习模式">
+      <button id="fastTab">听力速记</button>
+      <button id="bankTab">题库练习</button>
+      <button id="mockOpen" aria-haspopup="dialog">听力模考</button>
+      <button hidden id="goFull"></button>
+    </nav>
+    <Fragment set:html={practice} />
+  </english-practice>
+</Layout>
+<style>
+  .page-heading { padding: 42px 0 30px; }
+  .page-heading h1 { margin: 10px 0 16px; font-size: clamp(36px, 5vw, 52px); line-height: 1.15; letter-spacing: -.06em; }
+  .page-heading > p:last-child { color: var(--text-secondary); font-size: 16px; line-height: 1.8; }
+  @media (max-width: 680px) {
+    .page-heading { padding: 24px 0 18px; }
+    .page-heading h1 { margin: 7px 0 10px; }
+    .page-heading > p:last-child { font-size: 14px; }
+  }
+</style>
