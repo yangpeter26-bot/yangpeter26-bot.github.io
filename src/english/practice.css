@@ -364,3 +364,36 @@ body:has(#mock[open]){overflow:hidden}
 #recallView .vocabCards .recZh{font-size:15px;margin:6px 0 10px}
 #recallView .vocabCards .solution{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:0;font-size:15px}
 #recallView .vocabCards strong{color:var(--blue);font-weight:700}
+
+#reading #jump .hasAnswer{color:var(--blue);border-color:var(--blue)}
+#taskCard #opts [data-my-answer]{outline:2px solid var(--blue);outline-offset:1px}
+#taskCard #opts [data-my-answer]::before{background:#ffffff38;font-weight:750;border-color:currentColor}
+#taskCard .actions #prevReading{margin-left:auto}
+#taskCard .actions #prevReading:not([hidden])+#next{margin-left:0}
+#recallView .recPager,#recallView .recControls{display:flex;gap:6px;margin:8px 0;align-items:center}
+#recallView .recPager button{flex:1;padding:7px 1px}
+#recallView .recControls .primary{margin-left:auto}
+#recallView .recControls:empty{display:none}
+.workspace,#recallView{overflow-anchor:none}
+@media(max-width:760px),(pointer:coarse){
+ #taskCard .actions,#recallView .recControls:not(:empty){
+  position:sticky;bottom:calc(var(--practiceDock,6px) + env(safe-area-inset-bottom,0px));z-index:5;
+  padding:6px;gap:3px;border-radius:15px;flex-wrap:nowrap;
+  background:var(--surface-solid);border:1px solid var(--border);box-shadow:0 3px 16px #1232
+ }
+ #taskCard .actions button:not(#next){padding:7px 3px;font-size:13px;white-space:nowrap}
+ #taskCard .actions #next{padding:9px 12px;font-size:14px;white-space:nowrap}
+ #taskCard .actions #prevReading{color:var(--blue)}
+ #taskCard .actions #prevReading[hidden]{display:none}
+ #lookupBar{bottom:calc(var(--practiceDock,6px) + 65px + env(safe-area-inset-bottom,0px))}
+ #opts button,#recallView .recOpt{scroll-margin-bottom:165px}
+}
+@media(max-width:680px){#study{--practiceDock:88px}}
+@media(max-width:370px){
+ #taskCard .actions button:not(#next){font-size:12px;padding-inline:2px}
+ #taskCard .actions #next{padding-inline:7px;font-size:13px}
+}
+
+#taskCard #opts button[data-letter]{transition:none}
+#taskCard #opts [data-my-answer]::before{font-weight:700}
+#reading #jump button{transition:none}
