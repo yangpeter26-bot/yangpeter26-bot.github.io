@@ -326,3 +326,34 @@ body:has(#mock[open]){overflow:hidden}
  #taskCard #q{margin:7px 0}
  #taskCard #promptMeaning{margin:0 0 6px}
 }
+
+#recallView{scroll-margin-top:100px}
+:is(#practice,body>main):has(#recallView:not([hidden]))>:is(.tools,#studyMore,.workspace,#listenGroups){display:none!important}
+.tools #recallOpen,#recallView .primary{background:var(--text);color:var(--bg);border:0}
+#recallView .recBar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 14px}
+#recallView :is(button,select,input){font:inherit;font-size:14px;border-radius:12px;padding:8px 12px;margin:0}
+#recallView button{width:auto;white-space:nowrap;display:inline-block;text-align:center}
+#recallView select,#recallView input{min-width:0;flex:1;border:1px solid var(--border);background:var(--surface-solid);color:var(--text)}
+#recallView small,#recallView .recZh{font-size:14px;color:var(--text-secondary)}
+#recallView .recList{padding:0;list-style:none;margin-top:12px}
+#recallView .recList li{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:6px;padding:12px 0;border-top:1px solid var(--border);font-size:15px;overflow-wrap:anywhere}
+#recallView strong{font:600 17px/1.4 system-ui}
+#recallView em{color:#cf8b24;font-size:12px}
+#recallView .recCard{border-top:1px solid var(--border);padding:15px 0}
+#recallView summary{font-size:14px;line-height:1.65;font-weight:500;padding:5px 0}
+#recallView p{margin:6px 0;line-height:1.65;font-size:16px}
+#recallView .recAnswer{font-size:18px;font-weight:500}
+#recallView mark{background:#ffe4a1;color:#362710;border-radius:5px;padding:1px 2px}
+#recallView h3{margin:12px 0;font-size:18px}
+#recallView .recOpt{display:block;width:100%;text-align:left;white-space:normal;margin:9px 0;font:16px/1.55 system-ui;padding:12px}
+#recallView .recOpt.yes{background:#18755f;color:white}
+#recallView .recOpt.no{background:#ffe2df;color:#842a27}
+#recallView .recOpt:disabled{opacity:1}
+#recallView>details[open]{max-height:45vh;overflow:auto}
+#recallView>details{margin-bottom:10px}
+@media(max-width:680px){
+ .tools:has(#recallOpen:not([hidden])){gap:4px}
+ .tools:has(#recallOpen:not([hidden])) :is(button,select),.tools #recallOpen{font-size:12px;padding:7px 6px}
+ #recallView .recList li{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr)}
+ #recallView strong{font-size:16px}
+}

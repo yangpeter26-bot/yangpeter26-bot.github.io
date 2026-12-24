@@ -1,5 +1,5 @@
 <section id="tiny"><button type="button" id="againTopics" title="打乱主题，组内顺序不变">再练一轮</button><details id="toc"><summary>目录 <small id="tocTotal"></small></summary><small>✓ 已练　○ 未练　蓝框为当前题</small><br><small id="legacyMsg" hidden>旧版速记只记位置，灰色问号表示旧进度内没有逐题记录。</small><input type="search" id="tocSearch" placeholder="搜索主题、套号或关键词" aria-label="搜索听力目录"><nav id="tocRows"></nav></details><small id="miniCount" style="display:block;clear:both"></small><div id="miniCard"></div></section><section id="practice" style="background:var(--surface);line-height:1.6">
-<header class="tools"><select hidden id=k aria-label="题型"><option>词汇<option>阅读<option value=在线>听力<option>翻译</select><select id=d aria-label="练习范围"><option value=0>全部</option></select><button id="randomBtn" onclick="start(true)">随机</button><button onclick="d.value=0;start(true,true)">错题</button>
+<aside id="recallView" hidden></aside><header class="tools"><button id="recallOpen" hidden></button><select hidden id=k aria-label="题型"><option>词汇<option>阅读<option value=在线>听力<option>翻译</select><select id=d aria-label="练习范围"><option value=0>全部</option></select><button id="randomBtn" onclick="start(true)">随机</button><button onclick="d.value=0;start(true,true)">错题</button>
 <button id="returnNormal" hidden onclick="mode='normal';resume()">返回顺序练习</button><button id="moreToggle" aria-expanded="false" aria-controls="studyMore" onclick="studyMore.hidden=!studyMore.hidden;this.setAttribute('aria-expanded',String(!studyMore.hidden))">更多</button></header>
 <aside id="studyMore" hidden><small id=stats></small><br><small id=saved></small>
 <details><summary>进度管理</summary>同一浏览器普通窗口会自动续练。换浏览器或清除数据前，请先导出记录。<br>
@@ -639,4 +639,118 @@ document.querySelectorAll('.studyTabs [data-kind]').forEach(tab=>{
  };
 });
 syncTabs();
+</script><script>
+(()=>{
+const themes=[["外貌与内在美","physical appearance","inner qualities","harm as good","Meeting of minds","value us for who we are"],["植物肉与健康","huge boost","non-vegetarians","resemble animal meat","reduces various health risks","Naturally produced"],["熊猫栖息地与繁殖","too good a life","misleading","new mates","preservation of pandas","meat-eating animals"],["天赋、努力与失败","without hard work","lesser role","expectation of perfection","reconsider the goals","stay persistent"],["生物钟与用药时间","impact on our health","day-night cycle","little thought","as instructed","best timing"],["退休后继续工作","differ in their reasons","purchasing power","delay retirement","connected socially","anticipate retirement"],["基因检测的准确性","accuracy","single gene","cannot independently identify","genes will interact","do not make any sense"],["婴儿睡眠与梦境","different function","emotional stress","children’s dreams","evolve with age","other than dreaming"],["左右脑与人格测试","left-brained or right-brained","cooperate","contradicts","different personalities","Question its reliability"],["审美有共同标准吗","hardly ever been disputed","less consensus","less often","world over","not be pleasing"],["退休后继续工作","differ in their reasons","purchasing power","delay retirement","connected socially","anticipate retirement"],["男女薪酬差距","shrinking rapidly","fall noticeably","taking care of the family","1980s trend","Giving birth"],["GDP 与幸福感","sustainable","different things","access to resources","economic development","people-oriented"],["正念与注意力","present moment","bought and sold","distracting users","interpersonal relationships","attentive listeners"],["儿童使用社交媒体","unrealistic and inadvisable","depression","not be undervalued","too simplistic","Poorly financed"],["自律越练越强","conception of self-discipline","depletable resource","fueling itself","Exert ourselves","more strengthened"],["创业者的野心","more ambitious","may not have","adapt to new situations","end of their career","health and happiness"],["在线课程的局限","unmotivated","convenient to mark","little chance","difficulty attending","analytical thinking"],["社交媒体与员工忠诚度","positively","harm to employee loyalty","whom employees interact","new job opportunities","Acknowledge"],["远程教育与人际关系","Shrinking financial resources","peers and teachers","potential disadvantages","competitive","lacks humanity"],["技术与学术作弊","no sense of guilt","unknowingly","modern technology","up to date","misuse of technology"],["远程办公与绩效考核","performance evaluation","quality","least supervision","adapt","unconventional ways"],["各地健康饮食的共同点","Variety","quite a lot","Seasonal local produce","importance to their meals","more walking"],["高情商的代价","more stress","emotionally clever","suffer from","take advantage","Avoid burdening"],["收入与健康饮食","dietary habits","social class and health","do not lack","access to nutritious foods","healthy and affordable"],["精英大学与教育机会","successful future","overall development","financial burden","liberal arts","diversified"],["人工智能作曲","detrimental","conducive","lacks humanness","human specific","the norm"],["科学家如何做科普","understanding of scientific issues","specialist","much better","not necessarily","communication skills"],["科技巨头与反垄断","monopoly","regulated","independent of tech giants","privacy","untrustworthy"],["国际旅游与当地居民","economy","antagonism","as much as they deserve","adapt","local businesses"],["工作与自我价值","negative motivation","expense of their well-being","personal life","enjoyable and pleasant","motivated"],["资源消耗与环境保护","more damage","drastic measures","deteriorate","greenhouse gas","without harming"],["免除学生贷款","underprivileged","wealthy families","job prospects","not justified","Blue-collar workers"],["儿童屏幕时间","discarded","accompanied by parents","not be regarded","hampers","real life"],["用社交媒体筛选求职者","screen job candidates","Moral or legal","separated from context","legitimate","legal experts"],["食品标签上的“不含”","clear product information","absence","anxiety","Erode consumer trust","Exercise caution"],["传媒、理性与娱乐","supremacy of pleasure","critical thinking","superficial","quest for knowledge","seeking approval"],["职场特权感","deserve more","spoiled","sustain their motivation","straightforward","fulfill commitments"],["自动化与就业安全","fading employment","exaggerated","vulnerable","doubtful","economic security"],["国籍与文化刻板印象","overly rely","time and space","underestimated","overseas partners","socio-economic status"],["同事关系与工作效率","not as important","adverse effect","irrelevant","unwilling","work efficiency"],["人工智能与人类创造力","cease to be unique","autonomous driving","yet to be emulated","original thinking","creativity"],["远程办公的成本与补偿","expense of employees","negatively impacts","convincing data","compensation","avoided"],["好奇心的收益与风险","society forward","seek information","in conjunction","novel","cost"],["肥胖是否属于疾病","genetic disease","lack of self-control","not feel responsible","lacks clarity","little good"],["幼儿教育缺少男教师","lack of male teachers","broadening","prejudiced","Higher pay","attract prospective male teachers"],["肢体接触与文化差异","lack of warmth","How close","cultural norm","physical affection","preference"],["成长型思维与跨学科创新","varied and complicated","divided","cross-disciplinary","multidisciplinary","Broadening"],["糖业资助与研究偏差","sugar to fat","funders","Exercise","rarely","Think twice"],["职业成功的标准","father's time","advance","treasured talents","contribute more","radical"],["动手玩耍与创造力","future success","blending","on their own","with hands","resources available"],["电子支付与钱包的消失","disappearing","Electronically","fast and easy","change","reluctant"],["做梦与学习记忆","betters","once again","absorbs","little sleep","through dreaming"],["学校心理健康服务","lack the necessary resources","budget cuts","At school","counselling","conception"],["购物中的诱饵效应","peculiar shopping","bargain","strategy works","more pricey","comparing"],["无聊与创造力","don’t have the chance","Harmful conduct","hurt themselves","creative thinking","time to be bored"],["各国森林覆盖率变化","fast shrinking","lowest forest coverage","advocacy","air quality","opposite directions"],["电动自行车的普及","improved batteries","falling prices","daily lives","refusal","comfortable riding"],["全球变暖与气候变化","sway public opinion","more phenomena","choice of words","precision","Human activities"],["积极压力与个体差异","different view","extreme tactics","combat stress","does not help","person to person"]];
+const key='englishRecall1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const saveRecall=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
+const vocab=bank.词汇.slice(0,300), sets=Array.from({length:15},(_,i)=>i).filter(i=>i!==9);
+const correct=r=>r[2].find(t=>t[2]);
+const word=t=>t[0].trim().toLowerCase();
+const distract=new Set(vocab.filter(correct).flatMap(r=>r[2].filter(t=>!t[2]).map(word)));
+const all=vocab.map(correct).filter(Boolean);
+const unique=[...new Map(all.map(t=>[word(t),t])).values()];
+const box=document.getElementById('recallView'),openBtn=document.getElementById('recallOpen');
+const put=addNode;
+const action=(p,name,fn,cl='')=>{const el=put(p,'button',name,cl);el.onclick=fn;return el};
+function refresh(){
+ const kind=k.value,valid=['阅读','词汇'].includes(kind);
+ openBtn.hidden=!valid;
+ openBtn.textContent=kind==='阅读'?'阅读速记':'正确词表';
+ box.hidden=!(valid&&state[kind]);
+ if(!box.hidden)render()
+}
+function toggle(enabled){state[k.value]=enabled;saveRecall();refresh()}
+openBtn.onclick=()=>toggle(true);
+function render(){
+ box.replaceChildren();
+ const read=k.value==='阅读', at=read?(state.article||0):(state.set??-1);
+ const bar=put(box,'header','','recBar'),select=put(bar,'select','');
+ select.setAttribute('aria-label',read?'阅读目录':'词表范围');
+ if(read)themes.forEach(([theme],i)=>select.add(new Option((state['test'+i]?.length===5?'✓ ':'')+(i+1)+' · '+theme,i)));
+ else{
+ select.add(new Option('全部正确词 · '+unique.length,-1));
+ sets.forEach(i=>select.add(new Option('第 '+(i+1)+' 套 · 20 题',i)));
+ }
+ select.value=at;
+ function go(n){if(read)state.article=n;else state.set=n;saveRecall();render();box.scrollIntoView({block:'start',behavior:'instant'})}
+ select.onchange=()=>go(+select.value);
+ action(bar,'回到刷题',()=>toggle(false));
+ if(!read){
+ const list=at===-1?unique:vocab.slice(20*at,20*at+20).map(correct);
+ put(box,'small','仅列正确答案 · 第 10 套无标准答案，已跳过。');
+ const filter=put(box,'header','','recBar');
+ const search=put(filter,'input','');search.type='search';search.placeholder='搜索单词或中文';
+ const flag=action(filter,'只看易混词',()=>{mixed=!mixed;flag.textContent=mixed?'显示全部':'只看易混词';fill()});
+ let mixed=false;
+ put(box,'small','◆ 这个词在其他题里也当过干扰项。');
+ const table=put(box,'ol','','recList');
+ function fill(){
+ table.replaceChildren();
+ list.forEach((t,i)=>{
+ const risk=distract.has(word(t));
+ if((mixed&&!risk)||!(word(t)+' '+t[1]).includes(search.value.trim().toLowerCase()))return;
+ const li=put(table,'li','');
+ put(li,'small',String(i+1));const term=put(li,'strong',t[0].trim());wireWords(term);
+ if(risk)put(term,'em',' ◆');
+ put(li,'span',t[1].trim());
+ });
+ if(!table.children.length)put(table,'li','无匹配')
+ }
+ search.oninput=fill;fill();
+ if(at!==-1)nav(sets,at,'套');
+ return
+ }
+ const rows=bank.阅读.slice(5*at,5*at+5),quiz=state.quiz===at;
+ const saved=state['test'+at]||[];
+ if(at===5||at===10)put(box,'small','第 6、11 篇的五道题和答案相同，可合并复习。');
+ const top=put(box,'header','','recBar');
+ put(top,'b',quiz?'第 '+(saved.length+1)+' / 5 题':'第 '+(at+1)+' / 60 篇');
+ if(quiz)action(top,'返回速记',()=>{state.quiz=null;saveRecall();render()});
+ else action(top,saved.length===5?'再测一次':saved.length?'继续自测':'整篇自测',()=>{if(saved.length===5)state['test'+at]=[];state.quiz=at;saveRecall();render()},'primary');
+ function answerCard(parent,j){
+ const t=correct(rows[j]),phrase=themes[at][j+1];
+ const line=put(parent,'p','','recAnswer');highlighted(line,t[0].trim(),phrase);wireWords(line);
+ put(parent,'p',t[1].trim(),'recZh')
+ }
+ const text=put(box,'details','');put(text,'summary','查看中英原文');
+ text.ontoggle=()=>{if(!text.open||text.children.length>1)return;
+ passages[at].forEach((str,i)=>{const p=put(text,'p',str,i%2?'recZh':'');if(i%2===0)wireWords(p)})};
+ if(quiz){
+ const j=saved.length,r=rows[j];
+ const question=put(box,'h3',r[0]);wireWords(question);
+ const feedback=put(box,'div','','recFeedback');
+ const answers=r[2].map((t,n)=>{
+ const btn=action(box,'ABCD'[n]+'.  '+t[0].trim(),()=>{
+ if(answers[0].disabled)return;
+ answers.forEach((b,i)=>{b.disabled=true;b.classList.toggle('yes',!!r[2][i][2]);b.classList.toggle('no',i===n&&!t[2])});
+ saved.push(n);state['test'+at]=saved;if(j===4)state.quiz=null;saveRecall();
+ put(feedback,'b',t[2]?'答对了':'正确答案');answerCard(feedback,j);
+ action(feedback,j===4?'查看成绩':'下一题',()=>{
+ render();box.scrollIntoView({block:'start',behavior:'instant'})
+ },'primary')
+ },'recOpt');return btn
+ });
+ box.append(feedback);return;
+ }
+ if(saved.length===5)put(box,'b','自测答对 '+saved.filter((n,j)=>rows[j][2][n][2]).length+' / 5');
+ rows.forEach((r,j)=>{
+ const card=put(box,'div','','recCard');
+ const cue=put(card,'details','');
+ put(cue,'summary',(saved[j]!=null?(r[2][saved[j]][2]?'✓ ':'✗ '):'')+(j+1)+'. '+r[1].replace(/^译\s*|^\d+\.\s*/g,'').replace(/^\d+\.\s*/,''));
+ wireWords(put(cue,'p',r[0]));
+ answerCard(card,j)
+ });
+ nav(themes.map((_,i)=>i),at,'篇');
+ function nav(indices,idx,unit){
+ const footer=put(box,'footer','','recBar'),pos=indices.indexOf(idx);
+ if(pos>0)action(footer,'上一'+unit,()=>go(indices[pos-1]));
+ if(pos<indices.length-1)action(footer,'下一'+unit+' →',()=>go(indices[pos+1]),'primary')
+ }
+}
+document.querySelectorAll('[data-kind]').forEach(tab=>tab.addEventListener('click',refresh));
+refresh()
+})();
 </script>
