@@ -650,15 +650,14 @@ const vocab=bank.词汇.slice(0,300), sets=Array.from({length:15},(_,i)=>i).filt
 const correct=r=>r[2].find(t=>t[2]);
 const word=t=>t[0].trim().toLowerCase();
 const distract=new Set(vocab.filter(correct).flatMap(r=>r[2].filter(t=>!t[2]).map(word)));
-const all=vocab.map(correct).filter(Boolean);
-const unique=[...new Map(all.map(t=>[word(t),t])).values()];
+const all=vocab.map((r,i)=>({r,i,t:correct(r)})).filter(x=>x.t);
 const box=document.getElementById('recallView'),openBtn=document.getElementById('recallOpen');
 const put=addNode;
 const action=(p,name,fn,cl='')=>{const el=put(p,'button',name,cl);el.onclick=fn;return el};
 function refresh(){
  const kind=k.value,valid=['阅读','词汇'].includes(kind);
  openBtn.hidden=!valid;
- openBtn.textContent=kind==='阅读'?'阅读速记':'正确词表';
+ openBtn.textContent=kind==='阅读'?'阅读速记':'词汇速记';
  box.hidden=!(valid&&state[kind]);
  if(!box.hidden)render()
 }
@@ -666,12 +665,12 @@ function toggle(enabled){state[k.value]=enabled;saveRecall();refresh()}
 openBtn.onclick=()=>toggle(true);
 function render(){
  box.replaceChildren();
- const read=k.value==='阅读', at=read?(state.article||0):(state.set??-1);
+ const read=k.value==='阅读', at=read?(state.article||0):(state.set??0);
  const bar=put(box,'header','','recBar'),select=put(bar,'select','');
- select.setAttribute('aria-label',read?'阅读目录':'词表范围');
+ select.setAttribute('aria-label',read?'阅读目录':'词汇套题');
  if(read)themes.forEach(([theme],i)=>select.add(new Option((state['test'+i]?.length===5?'✓ ':'')+(i+1)+' · '+theme,i)));
  else{
- select.add(new Option('全部正确词 · '+unique.length,-1));
+ select.add(new Option('全部 · '+all.length+' 题',-1));
  sets.forEach(i=>select.add(new Option('第 '+(i+1)+' 套 · 20 题',i)));
  }
  select.value=at;
@@ -679,23 +678,28 @@ function render(){
  select.onchange=()=>go(+select.value);
  action(bar,'回到刷题',()=>toggle(false));
  if(!read){
- const list=at===-1?unique:vocab.slice(20*at,20*at+20).map(correct);
- put(box,'small','仅列正确答案 · 第 10 套无标准答案，已跳过。');
+ const list=at===-1?all:all.filter(x=>Math.floor(x.i/20)===at);
  const filter=put(box,'header','','recBar');
- const search=put(filter,'input','');search.type='search';search.placeholder='搜索单词或中文';
- const flag=action(filter,'只看易混词',()=>{mixed=!mixed;flag.textContent=mixed?'显示全部':'只看易混词';fill()});
+ const search=put(filter,'input','');search.type='search';search.placeholder='搜索题干、译文或答案';
+ const flag=action(filter,'只看易混词',()=>{mixed=!mixed;flag.textContent=mixed?'全部题目':'只看易混词';fill()});
  let mixed=false;
- put(box,'small','◆ 这个词在其他题里也当过干扰项。');
- const table=put(box,'ol','','recList');
+ put(box,'small','◆ 也作过干扰项。第 10 套无标准答案，已跳过。');
+ const table=put(box,'ol','','vocabCards');
  function fill(){
  table.replaceChildren();
- list.forEach((t,i)=>{
+ const query=search.value.trim().toLowerCase();
+ list.forEach(({r,i,t})=>{
  const risk=distract.has(word(t));
- if((mixed&&!risk)||!(word(t)+' '+t[1]).includes(search.value.trim().toLowerCase()))return;
+ if((mixed&&!risk)||![r[0],r[1],t[0],t[1]].some(x=>x.toLowerCase().includes(query)))return;
  const li=put(table,'li','');
- put(li,'small',String(i+1));const term=put(li,'strong',t[0].trim());wireWords(term);
- if(risk)put(term,'em',' ◆');
- put(li,'span',t[1].trim());
+ if(at===-1&&(query||mixed||i%20===0))put(li,'small','第 '+(Math.floor(i/20)+1)+' 套');
+ wireWords(put(li,'p',r[0].trim(),'stem'));
+ put(li,'p',r[1].replace(/^译\s*/,''),'recZh');
+ const solution=put(li,'p','','solution');
+ put(solution,'small','答案');
+ const term=put(solution,'strong',t[0].trim());wireWords(term);
+ put(solution,'span',t[1].trim());
+ if(risk)put(solution,'em','◆');
  });
  if(!table.children.length)put(table,'li','无匹配')
  }

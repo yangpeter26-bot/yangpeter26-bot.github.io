@@ -357,3 +357,10 @@ body:has(#mock[open]){overflow:hidden}
  #recallView .recList li{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr)}
  #recallView strong{font-size:16px}
 }
+
+#recallView .vocabCards{padding:0;list-style:none}
+#recallView .vocabCards li{border-top:1px solid var(--border);padding:14px 0;overflow-wrap:anywhere}
+#recallView .vocabCards .stem{font:500 17px/1.6 system-ui;margin:0}
+#recallView .vocabCards .recZh{font-size:15px;margin:6px 0 10px}
+#recallView .vocabCards .solution{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:0;font-size:15px}
+#recallView .vocabCards strong{color:var(--blue);font-weight:700}
