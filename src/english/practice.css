@@ -218,3 +218,111 @@ body:has(#mock[open]){overflow:hidden}
  #reading#reading{padding:12px}
  #jump button{font-size:13px}
 }
+
+.studyTitle{display:flex;align-items:center;justify-content:space-between;margin:28px 0 18px}
+.studyTitle h1{font-size:30px;letter-spacing:-.045em;line-height:1.2}
+.studyTitle button{margin:0;width:38px;height:38px;padding:0;font:22px system-ui}
+.studyTabs{display:grid;grid-template-columns:repeat(6,1fr);padding:5px;border:1px solid var(--border);border-radius:18px;background:var(--surface);gap:3px;margin-bottom:18px}
+.studyTabs button{padding:10px 0;margin:0;font-size:15px;line-height:1.5;border:0;background:none;color:var(--text-secondary);border-radius:13px}
+.studyTabs button[aria-pressed=true]{background:var(--text);color:var(--bg);font-weight:600}
+.studyTabs button:hover:not([aria-pressed=true]){color:var(--blue)}
+#tiny,#study>#practice{padding:clamp(16px,3vw,30px);border-radius:24px}
+#study>#practice{line-height:1.5}
+.tools,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools{margin-bottom:12px}
+.tools button,.tools select,#taskCard .actions button,#listenGroups #quickOpen{display:inline-block;width:auto;margin:0;padding:7px 13px;line-height:1.6;font-size:14px;text-align:center;border-radius:12px}
+.tools #randomBtn,#listenGroups #quickOpen{background:transparent;color:var(--text-secondary);border:1px solid var(--border);padding:7px 13px}
+.tools #moreToggle{margin-left:auto}
+#studyMore{background:var(--bg);border-radius:14px;padding:14px;margin-bottom:16px;color:var(--text-secondary);font-size:14px}
+#studyMore details{margin-top:8px}
+#studyMore small{color:var(--text-secondary);font-size:13px}
+#groupKeys{display:none}
+#listenGroups:not([hidden]){margin:0 0 12px!important}
+#taskCard,#reading{margin:0;padding:0;background:transparent;box-shadow:none;border:0;border-radius:0;min-width:0}
+#taskCard,.workspace{scroll-margin-top:102px}
+#taskCard{border-top:1px solid var(--border);padding-top:15px}
+#taskCard #statusLine,#reading #heading,#miniCount{font-size:13px;font-weight:500;color:var(--text-secondary)}
+#taskCard #q{margin:12px 0;font-size:clamp(18px,2vw,22px);font-weight:550;line-height:1.6}
+#taskCard #q:empty,#taskCard #ans:empty,#promptMeaning:empty{display:none}
+#taskCard #promptMeaning{margin:0 0 12px}
+#taskCard .translate{display:inline-block;width:auto;background:none;margin:0 15px 0 0;padding:3px 0;border:0;font-size:13px}
+#taskCard .meaning{font-size:15px;color:var(--text-secondary)}
+#taskCard #opts button[data-letter]{position:relative;margin:9px 0;padding-left:49px;border-radius:14px}
+#opts button[data-letter]::before{content:attr(data-letter);position:absolute;left:13px;top:50%;transform:translateY(-50%);font:600 13px/24px system-ui;text-align:center;width:24px;border:1px solid var(--border);border-radius:8px;background:#8498b21a}
+#opts .choiceMeaning{display:none}
+#opts.translated .choiceMeaning{display:block;color:var(--text-secondary);font-size:15px;margin:3px 0 12px 14px}
+#taskCard #explain{float:none;margin:14px 0;background:none;padding:0;font-size:14px}
+#taskCard #explain[open]{background:var(--bg);padding:12px}
+#taskCard #explain summary{font-weight:500}
+.actions{border-top:1px solid var(--border);padding-top:16px}
+#taskCard .actions #next{margin-left:auto;padding-inline:20px;background:var(--text);color:var(--bg)}
+#taskCard .actions button:not(#next){border:0;background:none;color:var(--text-secondary);padding-inline:6px}
+#taskCard .actions button:not(#next):hover{color:var(--blue)}
+#miniCount{border:0;position:relative;padding-top:19px}
+#miniCount::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:4px;background:linear-gradient(to right,var(--blue) var(--progress),var(--border) 0)}
+#tiny #toc{margin:0 0 16px}
+#tiny #miniCard .example{font-size:clamp(23px,3vw,32px);margin-top:20px}
+#tiny #miniCard .yes:not([data-answered]){border-radius:14px;background:var(--text);color:var(--bg);font-size:15px;min-width:144px;text-align:center}
+#reading #jump button{display:block;width:auto;margin:0;padding:6px 0;text-align:center}
+#reading #story{max-height:40vh;max-height:40dvh}
+#reading{margin-bottom:16px}
+#reading #story .pair p{font-size:16px}
+#reading #story .pair .zh{font-size:15px}
+#mockBody .jumpMock{border-radius:10px}
+#mockBody nav{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:10px 0}
+#mockBody nav button.jumpMock{padding:4px 0;margin:0;width:100%;text-align:center;font-size:13px}
+#mockBody article{border-radius:18px;box-shadow:none}
+#mockBody .opt{border-radius:12px}
+@media(min-width:1080px){
+ body:has(#reading:not([hidden])):not(.easy),body:has(#study:not(.easy) #reading:not([hidden])) #main-content.page-main:not(.page-main--wide){max-width:1230px}
+ body:has(#study){max-width:none!important}
+ .workspace:has(#reading:not([hidden])){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px}
+ #reading #story{max-height:65vh}
+ #reading:not([hidden])+#taskCard{border-top:0;border-left:1px solid var(--border);padding:0 0 0 24px}
+}
+@media(max-width:680px){
+ .studyTitle{margin:16px 0 12px}
+ .studyTitle h1{font-size:24px}
+ .studyTabs{gap:1px;margin-bottom:12px;padding:4px;border-radius:15px}
+ .studyTabs button{font-size:14px;border-radius:11px}
+ #study>#practice,#tiny{padding:14px;border-radius:18px}
+ #taskCard .actions{gap:4px}
+ #taskCard .actions button:not(#next){padding-inline:3px;font-size:13px}
+ #taskCard .actions #next{padding-inline:13px}
+ .tools{gap:5px}
+ .tools button,.tools select,.tools #randomBtn{font-size:13px;padding:6px 9px}
+ #taskCard #opts button[data-letter]{padding-left:42px;padding-right:10px}
+ #opts button[data-letter]::before{left:9px;width:22px}
+ #mockBody nav{grid-template-columns:repeat(9,1fr)}
+ #mock header{font-size:13px}
+ #mock header button{font-size:12px}
+ #taskCard #statusLine,#reading #heading{font-size:12px}
+ #reading #story{max-height:34dvh}
+ #tiny #miniCard .yes:not([data-answered]){width:100%}
+}
+
+.studyTabs button{transition:none}
+.studyTabs button[aria-pressed=true]:hover,.studyTabs button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.studyTabs button:not([aria-pressed=true]):hover{background:var(--bg)}
+#study .studyTabs button[aria-pressed=true],body>.studyTabs button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+#promptMeaning .meaning:not([hidden]){display:block;margin:6px 0}
+#taskCard #opts button[data-letter][data-width-label]:not([data-width-label=""])::after{left:45px}
+.tools #returnNormal{color:var(--blue)}
+#studyMore details button{font-size:14px}
+#taskCard #ans{white-space:pre-line}
+@media(max-width:760px),(pointer:coarse){
+ button[data-width-label]{background-image:linear-gradient(to right,rgba(109,151,200,.65) var(--english-width),transparent 0)!important;background-size:calc(100% - 32px) 2px!important}
+}
+@media(max-width:1079px){
+ .workspace:has(#reading:not([hidden])){display:flex;flex-direction:column}
+ #reading:not([hidden])+#taskCard{display:contents}
+ #reading:not([hidden])+#taskCard :is(#q,#statusLine,#promptMeaning){order:-1}
+ #reading#reading:not([hidden]){background:var(--bg);padding:12px;border-radius:14px;margin:2px 0 6px}
+ #reading #story{max-height:32dvh}
+ #reading #jump button{font-size:13px;padding:3px 0}
+ #reading #jump{margin:6px 0}
+ #reading #story .pair{padding-block:10px}
+ #reading #story .pair p{line-height:1.62}
+ #taskCard #q{margin:7px 0}
+ #taskCard #promptMeaning{margin:0 0 6px}
+}
