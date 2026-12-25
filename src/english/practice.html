@@ -965,7 +965,10 @@ function render(){
  const line=put(parent,'p','','recAnswer');highlighted(line,t[0].trim(),phrase);wireWords(line);
  put(parent,'p',t[1].trim(),'recZh')
  }
- const text=put(box,'details','');put(text,'summary','查看中英原文');
+ const split=quiz?box:put(box,'div','','studySplit');
+ const text=put(split,'details','');put(text,'summary',quiz?'查看中英原文':'中英原文');
+ const questions=quiz?box:put(split,'div','','studyQuestions');
+ if(!quiz)text.open=true;
  text.ontoggle=()=>{if(!text.open||text.children.length>1)return;
  passages[at].forEach((str,i)=>{const p=put(text,'p',str,i%2?'recZh':'');if(i%2===0)wireWords(p)})};
  if(quiz){
@@ -1014,12 +1017,12 @@ function render(){
  if(saved[j]!=null)revealQuiz(saved[j]);
  return;
  }
- if(saved.length===5)put(box,'b','自测答对 '+saved.filter((n,j)=>rows[j][2][n][2]).length+' / 5');
+ if(saved.length===5)put(questions,'b','自测答对 '+saved.filter((n,j)=>rows[j][2][n][2]).length+' / 5');
  rows.forEach((r,j)=>{
- const card=put(box,'div','','recCard');
- const cue=put(card,'details','');
- put(cue,'summary',(saved[j]!=null?(r[2][saved[j]][2]?'✓ ':'✗ ')+'已选 '+'ABCD'[saved[j]]+' · ':'')+(j+1)+'. '+r[1].replace(/^译\s*|^\d+\.\s*/g,'').replace(/^\d+\.\s*/,''));
- wireWords(put(cue,'p',r[0]));
+ const card=put(questions,'div','','recCard');
+ if(saved[j]!=null)put(card,'small',(r[2][saved[j]][2]?'✓ ':'✗ ')+'已选 '+'ABCD'[saved[j]]);
+ wireWords(put(card,'p',r[0],'questionEn'));
+ put(card,'p',r[1].replace(/^译\s*/,'').replace(/^\d+\.\s*/,''),'recZh');
  answerCard(card,j)
  });
  nav(themes.map((_,i)=>i),at,'篇');

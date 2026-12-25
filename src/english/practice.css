@@ -450,3 +450,25 @@ body:has(#mock[open]){overflow:hidden}
  #recallView .rxLayout+.recControls{justify-content:space-between}
  #recallView .rxLayout+.recControls .primary{margin-left:0}
 }
+
+#recallView .studySplit{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:26px;align-items:start}
+#recallView .studySplit>details,#recallView .studyQuestions{min-width:0;max-height:clamp(390px,65dvh,850px);overflow:auto;scrollbar-gutter:stable;padding-right:9px}
+#recallView .studyQuestions{border-left:1px solid var(--border);padding-left:22px}
+#recallView .studySplit summary{color:var(--text);font-size:15px}
+#recallView .studySplit>details>summary{position:sticky;top:0;padding:9px 12px;background:var(--surface-solid);border-bottom:1px solid var(--border)}
+#recallView .studySplit>details p:not(.recZh){margin:16px 0 6px;font:17px/1.7 system-ui}
+#recallView .studySplit .recZh{font-size:15px;color:var(--text-secondary);margin:4px 0 12px}
+#recallView .studyQuestions .recCard{padding:12px 0}
+#recallView .studyQuestions .recCard:first-child{border-top:none}
+#recallView .studyQuestions .questionEn{font-weight:600;font-size:17px;margin:0}
+#recallView .studyQuestions .recAnswer{font-size:17px;line-height:1.5;color:var(--blue)}
+@media(min-width:900px){
+ body:not(.easy):has(>main #recallView:not([hidden]) .studySplit):not(:has(#study)),#main-content.page-main:not(.page-main--wide):has(#study:not(.easy) #recallView:not([hidden]) .studySplit){max-width:1240px}
+ #recallView .studySplit:has(>details:not([open])){grid-template-columns:1fr}
+}
+@media(max-width:899px){
+ #recallView .studySplit{display:block}
+ #recallView .studySplit>details{max-height:38dvh;margin-bottom:12px;padding-right:0;background:var(--bg);border-radius:12px}
+ #recallView .studySplit>details p{padding-inline:12px}
+ #recallView .studyQuestions{padding:0;border:0;max-height:none;overflow:visible}
+}
