@@ -5,7 +5,7 @@ import '../english/practice.css';
 ---
 <Layout title="英语练习" description="研究生英语听力速记、题库练习与听力模考。">
 
-  <header class="studyTitle"><h1>英语练习</h1></header>
+  <header class="studyTitle"><h1>英语练习</h1><button id="mockOpen" aria-haspopup="dialog" title="听力模考">听力模考</button></header>
   <english-practice id="study">
     <nav class="studyTabs" aria-label="英语练习">
 <button id="fastTab" title="听力速记">速记</button>
@@ -13,7 +13,7 @@ import '../english/practice.css';
 <button data-kind="词汇">词汇</button>
 <button data-kind="阅读">阅读</button>
 <button data-kind="翻译">翻译</button>
-<button id="mockOpen" aria-haspopup="dialog" title="听力模考">模考</button>
+
 <button hidden id="bankTab"></button><button hidden id="goFull"></button></nav>    <Fragment set:html={practice} />
   </english-practice>
 </Layout>
