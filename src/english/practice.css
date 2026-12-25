@@ -397,3 +397,26 @@ body:has(#mock[open]){overflow:hidden}
 #taskCard #opts button[data-letter]{transition:none}
 #taskCard #opts [data-my-answer]::before{font-weight:700}
 #reading #jump button{transition:none}
+#recallView .oneVocab{padding:12px 0 18px;border-top:1px solid var(--border);margin-top:10px}
+#recallView .oneVocab .recBar select{flex:none;width:auto;padding:4px 8px}
+#recallView .oneVocab .stem{font:500 clamp(19px,2.2vw,24px)/1.56 system-ui;overflow-wrap:anywhere}
+#recallView .oneVocab .recZh{font-size:16px;line-height:1.8;margin:12px 0 20px}
+#recallView .oneVocab .solution{background:var(--bg);border-radius:16px;padding:16px 18px;display:grid;gap:5px}
+#recallView .oneVocab strong{color:var(--blue);font-size:23px}
+#recallView .oneVocab+.recControls button{padding:10px 20px}
+#recallView .oneVocab+.recControls button:disabled{opacity:.45;cursor:default}
+#recallView .recFilter summary{color:var(--text-secondary);font-size:13px}
+#opts .readingMeaning{display:block;font-size:15px;margin:5px 0 0;opacity:.93}
+#story .pair .zh,#recallView .recZh{line-height:1.8}
+@media(max-width:680px){
+ #recallView .oneVocab{padding:0 0 6px;margin-top:3px}
+ #recallView .oneVocab .recBar{margin:6px 0}
+ #recallView .oneVocab .stem{font-size:18px;line-height:1.46}
+ #recallView .oneVocab .recZh{font-size:15px;margin:8px 0 12px;line-height:1.6}
+ #recallView .oneVocab .solution{padding:12px 14px;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px}
+ #recallView .oneVocab .solution strong{font-size:20px}
+ #recallView .oneVocab .solution small{grid-column:1/-1}
+ #recallView .oneVocab .solution small:first-child{display:none}
+ #recallView:has(.oneVocab)>.recBar{margin:0 0 5px}
+ #recallView:has(.oneVocab)>.recFilter{margin:0}
+}
