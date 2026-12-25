@@ -424,3 +424,29 @@ body:has(#mock[open]){overflow:hidden}
 :is(#reading #jump,#recallView .recPager) button[data-result="wrong"]{background:#c42b36;color:white;border-color:#c42b36}
 :is(#reading #jump,#recallView .recPager) button[data-result="right"]{background:#137355;color:white;border-color:#137355}
 :is(#reading #jump,#recallView .recPager) button[aria-current="step"]{outline:2px solid var(--blue);outline-offset:2px}
+#recallView .rxTabs,#recallView .rxPager{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px}
+#recallView .rxTabs button,#recallView .rxPager button{margin:0;padding:8px 2px;width:100%;text-align:center;font-size:14px}
+#recallView .rxPager{grid-template-columns:repeat(10,minmax(0,1fr))}
+#recallView .rxPager [aria-current=step]{outline:2px solid var(--blue);outline-offset:1px}
+#recallView .rxChosen,#recallView .recOpt[aria-pressed=true]{background:#daecff;color:#174e86;border-color:#4689cd}
+#recallView .rxRight{background:#137355;color:white}
+#recallView .rxWrong{background:#c42b36;color:white}
+#recallView .rxEmpty{background:#e5e7eb;color:#475569}
+#recallView .rxLayout{display:grid;gap:20px;grid-template-columns:1fr 1fr;overflow-anchor:none}
+#recallView .rxLayout>div{min-width:0}
+#recallView .rxPassage{max-height:56dvh;overflow:auto;padding-right:5px}
+#recallView .rxPassage p{margin:0 0 16px}
+#recallView .rxMeaning{display:block;font-size:14px;margin-top:4px}
+#recallView .rxReason p{white-space:pre-line;margin:14px 0;font-size:15px}
+#recallView .rxReason .preferred b{color:#16845e}
+#recallView .rxReason .chosen{border-left:3px solid var(--blue);padding-left:10px}
+#recallView .rxKeys{padding:12px 14px;margin-bottom:14px;border-radius:14px;background:var(--bg);line-height:1.8;font-size:15px}
+#recallView .rxKeys span{display:inline-block;margin-right:14px}
+@media(max-width:760px){
+ #recallView .rxPager{grid-template-columns:repeat(5,1fr)}
+ #recallView .rxLayout{display:block}
+ #recallView .rxPassage{max-height:32dvh}
+ #recallView .rxTabs button{font-size:13px}
+ #recallView .rxLayout+.recControls{justify-content:space-between}
+ #recallView .rxLayout+.recControls .primary{margin-left:0}
+}
