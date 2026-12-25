@@ -371,7 +371,7 @@ body:has(#mock[open]){overflow:hidden}
 #taskCard .actions #prevReading{margin-left:auto}
 #taskCard .actions #prevReading:not([hidden])+#next{margin-left:0}
 #recallView .recPager,#recallView .recControls{display:flex;gap:6px;margin:8px 0;align-items:center}
-#recallView .recPager button{flex:1;padding:7px 1px}
+#recallView .recPager button{transition:none;flex:1;padding:7px 1px}
 #recallView .recControls .primary{margin-left:auto}
 #recallView .recControls:empty{display:none}
 .workspace,#recallView{overflow-anchor:none}
@@ -420,3 +420,7 @@ body:has(#mock[open]){overflow:hidden}
  #recallView:has(.oneVocab)>.recBar{margin:0 0 5px}
  #recallView:has(.oneVocab)>.recFilter{margin:0}
 }
+
+:is(#reading #jump,#recallView .recPager) button[data-result="wrong"]{background:#c42b36;color:white;border-color:#c42b36}
+:is(#reading #jump,#recallView .recPager) button[data-result="right"]{background:#137355;color:white;border-color:#137355}
+:is(#reading #jump,#recallView .recPager) button[aria-current="step"]{outline:2px solid var(--blue);outline-offset:2px}

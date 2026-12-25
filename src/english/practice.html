@@ -90,15 +90,21 @@ function readingHistory(){
 }
 function readingLetter(rec){
  if(!rec||rec.picked==null||rec.picked<0)return '';
- return rec.legacy?'✓':'ABCD'[rec.order.indexOf(rec.picked)]||''
+ return rec.legacy?'已答':'ABCD'[rec.order.indexOf(rec.picked)]||''
+}
+function colorReading(btn,question,pick,current){
+ const result=pick==null||pick<0?'':question[2][pick]?.[2]?'right':'wrong';
+ btn.dataset.result=result;
+ btn.setAttribute('aria-current',current?'step':'false');
+ btn.setAttribute('aria-label',btn.textContent+(result==='wrong'?'，答错':result==='right'?'，答对':'，未答'))
 }
 function markReading(){
  const records=readingHistory(),base=Math.floor(list[pos]/5)*5;
  [...jump.children].forEach((btn,j)=>{
   const rec=records[base+j],letter=readingLetter(rec);
   btn.textContent=letter?(j+1)+' · '+letter:'第'+(j+1)+'题';btn.title=rec?.legacy?'已答，原字母未知':letter?'已选 '+letter:'未作答';
-  btn.className=list[pos]===base+j?'yes':letter?'hasAnswer':'';
-  btn.setAttribute('aria-current',list[pos]===base+j?'step':'false')
+  btn.className='';
+  colorReading(btn,bank.阅读[base+j],rec?.picked,list[pos]===base+j)
  });
  const rec=records[list[pos]];
  if(rec?.picked>=0&&rec.picked!=null){
@@ -812,7 +818,7 @@ function render(){
   })
  }
  rows.forEach((_,i)=>{
-  const bt=action(pager,(i+1)+(saved[i]!=null?' · '+'ABCD'[saved[i]]:''),()=>switchQuiz(i),i===j?'yes':'');
+  const bt=action(pager,(i+1)+(saved[i]!=null?' · '+'ABCD'[saved[i]]:''),()=>switchQuiz(i));colorReading(bt,rows[i],saved[i],i===j);
   bt.disabled=i>saved.length
  });
  box.insertBefore(pager,text);
@@ -834,7 +840,7 @@ function render(){
    if(j===4)state.quiz=null;saveRecall()
   }
   pager.children[j].textContent=(j+1)+' · '+'ABCD'[n];
-  if(j<4)pager.children[j+1].disabled=false;
+  colorReading(pager.children[j],r,n,true);if(j<4)pager.children[j+1].disabled=false;
   put(feedback,'b','已选 '+'ABCD'[n]+(t[2]?' · 答对了':' · 正确答案'));answerCard(feedback,j);
   action(controls,j===4?'查看成绩':'下一题',()=>{
    if(j===4){state.quiz=null;state.reviewIndex=null;saveRecall();render()}
