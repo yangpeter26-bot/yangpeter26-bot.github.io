@@ -1,4 +1,4 @@
-<section id="tiny"><button type="button" id="againTopics" title="打乱主题，组内顺序不变">再练一轮</button><details id="toc"><summary>目录 <small id="tocTotal"></small></summary><small>✓ 已练　○ 未练　蓝框为当前题</small><br><small id="legacyMsg" hidden>旧版速记只记位置，灰色问号表示旧进度内没有逐题记录。</small><input type="search" id="tocSearch" placeholder="搜索主题、套号或关键词" aria-label="搜索听力目录"><nav id="tocRows"></nav></details><small id="miniCount" style="display:block;clear:both"></small><div id="miniCard"></div></section><section id="practice" style="background:var(--surface);line-height:1.6">
+<section hidden id="quickFive"></section><section id="tiny"><button type="button" id="againTopics" title="打乱主题，组内顺序不变">再练一轮</button><details id="toc"><summary>目录 <small id="tocTotal"></small></summary><small>✓ 已练　○ 未练　蓝框为当前题</small><br><small id="legacyMsg" hidden>旧版速记只记位置，灰色问号表示旧进度内没有逐题记录。</small><input type="search" id="tocSearch" placeholder="搜索主题、套号或关键词" aria-label="搜索听力目录"><nav id="tocRows"></nav></details><small id="miniCount" style="display:block;clear:both"></small><div id="miniCard"></div></section><section id="practice" style="background:var(--surface);line-height:1.6">
 <aside id="recallView" hidden></aside><header class="tools"><button id="recallOpen" hidden></button><select hidden id=k aria-label="题型"><option>词汇<option>阅读<option value=在线>听力<option>翻译</select><select id=d aria-label="练习范围"><option value=0>全部</option></select><button id="randomBtn" onclick="start(true)">随机</button><button onclick="d.value=0;start(true,true)">错题</button>
 <button id="returnNormal" hidden onclick="mode='normal';resume()">返回顺序练习</button><button id="moreToggle" aria-expanded="false" aria-controls="studyMore" onclick="studyMore.hidden=!studyMore.hidden;this.setAttribute('aria-expanded',String(!studyMore.hidden))">更多</button></header>
 <aside id="studyMore" hidden><small id=stats></small><br><small id=saved></small>
@@ -1094,5 +1094,28 @@ document.querySelectorAll('[data-kind]').forEach(tab=>tab.addEventListener('clic
  refresh()
 }));
 refresh()
+})();
+
+;(()=>{
+ const card=document.getElementById('quickFive'), positions={词汇:0,翻译:0};
+ const cards={词汇:[
+ ['cognitive therapy','认知疗法'],['qualitative research','定性研究'],['emotional loyalty','情感忠诚'],['regression analysis','回归分析'],['demographic variables','人口统计变量，如年龄、收入'],['intangible assets','无形资产'],['unauthorized use','未经授权的使用'],['latent meaning','隐含意义'],['peer review','同行评审'],['on the heels of','紧随……之后']],
+ 翻译:[['This study aims to …','本研究旨在……'],['The results indicate that …','结果表明……'],['As shown in Figure 3, …','如图 3 所示，……'],['A has a significant impact on B.','A 对 B 有显著影响。'],['These findings are consistent with …','这些研究结果与……一致。']]};
+ function paint(kind){
+ const rows=cards[kind],i=positions[kind];
+ card.replaceChildren();card.hidden=false;
+ addNode(card,'button','完整练习','more').onclick=()=>card.hidden=true;
+ addNode(card,'small',(kind==='词汇'?'重点搭配':'重点句型')+'　'+(i+1)+' / '+rows.length);
+ wireWords(addNode(card,'b',rows[i][0]));
+ addNode(card,'p',rows[i][1]);
+ const prev=addNode(card,'button','上一条');prev.disabled=i===0;
+ prev.onclick=()=>{positions[kind]--;paint(kind)};
+ addNode(card,'button',i+1===rows.length?'再过一遍':'下一条','advance').onclick=()=>{positions[kind]=(i+1)%rows.length;paint(kind)}
+ }
+ document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn||!btn.matches('[data-kind],#fastTab'))return;
+ const kind=btn.dataset.kind;card.hidden=true;if(cards[kind])paint(kind)
+ });
+ if(cards[k.value]&&!document.getElementById('recallView').parentElement.hidden&&getComputedStyle(document.getElementById('recallView').parentElement).display!=='none')paint(k.value)
 })();
 </script>

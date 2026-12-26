@@ -528,3 +528,11 @@ body:has(#mock[open]){overflow:hidden}
 #cramBox summary{cursor:pointer;font-size:14px}
 #cramBox p{margin:5px 0}
 #cramBox b{display:block;margin-top:8px}
+
+#quickFive:not([hidden])~#practice,#quickFive:not([hidden])~#tiny{display:none!important}
+#quickFive:not([hidden]){display:block;max-width:540px;margin:28px auto;padding:18px;line-height:1.6}
+#quickFive b{display:block;font:600 24px/1.45 system-ui;margin:32px 0 8px}
+#quickFive p{font-size:18px;margin:0 0 32px}
+#quickFive button{padding:10px 18px;border-radius:12px;margin-right:10px}
+#quickFive .more{float:right;background:transparent;color:inherit;padding:0;border:0;font-size:14px}
+#quickFive .advance{background:#116960;color:white}
