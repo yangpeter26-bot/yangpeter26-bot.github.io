@@ -513,15 +513,8 @@ body:has(#mock[open]){overflow:hidden}
  #recallView .gist,#reading .gist{font-size:14px;line-height:1.65;margin:6px 0;padding:9px 11px}
 }
 
-.gist .gistTop{display:flex;align-items:center;justify-content:space-between}
-.gist ol{margin:6px 0 0;list-style:none;padding:0}
-.gist li{display:flex;gap:9px;align-items:baseline;padding:6px 8px;line-height:1.65;color:var(--text-secondary);border-radius:9px}
-.gist li::before{content:attr(data-index);font:600 13px system-ui;color:var(--blue)}
-.gist li.isHere{background:var(--surface-solid);color:var(--text);box-shadow:inset 3px 0 var(--blue)}
-#recallView .gist .gistTop button,#reading .gist .gistTop button{width:auto;display:inline-block;border:0;background:none;color:var(--blue);font-size:13px;margin:0;padding:3px 5px}
 #recallView .readLeft>details{max-height:44dvh}
 @media(max-width:899px){#recallView .readLeft>details{max-height:28dvh}}
-.gist.isShort li:not(.isHere){display:none}
 
 #cramBox,.cramCue{display:block;padding:12px 15px;border-left:3px solid #17998a;background:rgba(24,155,140,.08);border-radius:8px;margin:12px 0;font:16px/1.65 system-ui;overflow-wrap:anywhere}
 #cramBox:empty{display:none}
