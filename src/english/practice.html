@@ -973,7 +973,23 @@ function render(){
  const top=quiz?put(box,'header','','recBar'):bar;
  if(quiz)put(top,'b','');else bar.classList.add('oneBar');
  if(quiz)action(top,'返回速记',()=>{state.quiz=null;saveRecall();render()});
- else action(top,saved.length===5?'再测一次':saved.length?'继续自测':'整篇自测',()=>{if(saved.length===5)state['test'+at]=[];state.reviewIndex=null;state.quiz=at;page='single';saveRecall();render()},'primary');
+ else action(top,saved.length===5?'再测一次':saved.length?'继续自测':'整篇自测',reviewFirst,'primary');
+ function reviewFirst(){
+  const dialog=put(box,'dialog','','gistReview');
+  dialog.setAttribute('aria-labelledby','gistReviewTitle');
+  put(dialog,'b','第 '+(at+1)+' 篇 · 文章大意').id='gistReviewTitle';
+  put(dialog,'p',articleGists[at]);
+  const actions=put(dialog,'footer','');
+  action(actions,'再看看',()=>dialog.close());
+  action(actions,saved.length&&saved.length<5?'继续第 '+(saved.length+1)+' 题':'开始自测',()=>{
+   dialog.close();
+   if(saved.length===5)state['test'+at]=[];
+   state.reviewIndex=null;state.quiz=at;page='single';saveRecall();render();
+   box.scrollIntoView({block:'start',behavior:'instant'})
+  },'primary');
+  dialog.onclose=()=>dialog.remove();
+  dialog.showModal()
+ }
  function answerCard(parent,j){
  const t=correct(rows[j]),phrase=themes[at][j+1];
  const line=put(parent,'p','','recAnswer');highlighted(line,t[0].trim(),phrase);wireWords(line);
@@ -1039,7 +1055,8 @@ function render(){
  const body=put(questions,'div','','oneQuestion');
  const footer=put(questions,'footer','','recControls');
  const back=action(footer,'上一题',()=>step(-1));
- const forward=action(footer,'下一题 →',()=>step(1),'primary');
+ const skip=action(footer,'下一篇',()=>step(1));
+ const forward=action(footer,'下一题 →',()=>index===4?reviewFirst():step(1),'primary');
  let index=positions[at]??0;
  function step(dir){
   const n=index+dir;
@@ -1062,8 +1079,8 @@ function render(){
   answerCard(answer,n);
   back.textContent=n===0&&at>0?'← 上一篇':'上一题';
   back.disabled=n===0&&at===0;
-  forward.textContent=n===4?(at===themes.length-1?'已到末题':'下一篇 →'):'下一题 →';
-  forward.disabled=n===4&&at===themes.length-1
+  skip.hidden=n!==4||at===themes.length-1;
+  forward.textContent=n===4?(saved.length===5?'再测一次':saved.length?'继续自测':'整篇自测'):'下一题 →';
  }
  rows.forEach((_,j)=>action(pager,String(j+1),()=>display(j)));
  display(index);

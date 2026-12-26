@@ -542,3 +542,10 @@ body:has(#mock[open]){overflow:hidden}
 #essayPane small{display:block;margin-top:12px;line-height:1.6}
 #essayPane textarea{resize:vertical}
 #themeSwitch{margin-left:auto}
+
+#recallView .gistReview{box-sizing:border-box;width:min(440px,92vw);max-height:85dvh;margin:auto;padding:22px;border-radius:20px;border:1px solid var(--border);background:var(--surface-solid,var(--bg));color:var(--text);box-shadow:0 20px 70px #0002}
+#recallView .gistReview::backdrop{background:rgba(12,22,32,.48)}
+#recallView .gistReview p{font:17px/1.85 system-ui;color:inherit;margin:15px 0 22px}
+#recallView .gistReview footer{display:flex;gap:8px;justify-content:space-between}
+#recallView .gistReview button{margin:0;padding:10px 14px;width:auto}
+@media(max-width:480px){#recallView .studyQuestions .recControls button{padding:10px 9px;font-size:14px}}
