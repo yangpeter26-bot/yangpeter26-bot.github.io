@@ -830,6 +830,7 @@ const themes=[["外貌与内在美","physical appearance","inner qualities","har
 const key='englishRecall1';
 let state={};
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let randomOrder=[],randomActive=false;
 const saveRecall=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
 const vocab=bank.词汇.slice(0,300), sets=Array.from({length:15},(_,i)=>i).filter(i=>i!==9);
 const correct=r=>r[2].find(t=>t[2]);
@@ -1008,7 +1009,14 @@ function render(){
  }
  select.value=at;
  function go(n){if(read){state.article=n;page='learn'}else state.set=n;saveRecall();render();box.scrollIntoView({block:'start',behavior:'instant'})}
- select.onchange=()=>go(+select.value);
+ function randomArticle(){
+  if(!randomOrder.length)randomOrder=mix(themes.map((_,i)=>i).filter(i=>i!==at));
+  const dest=randomOrder.pop();
+  randomActive=true;
+  (state.readPositions??={})[dest]=0;go(dest)
+ }
+ select.onchange=()=>{if(read){randomActive=false;randomOrder=[]}go(+select.value)};
+ if(read&&page!=='single')action(bar,'随机一篇',randomArticle);
  action(bar,read?'普通练习':'回到刷题',()=>toggle(false));
  if(!read){
  const cues=new Map([[118,"cognitive therapy 认知疗法"],[157,"cognitive theory 认知理论"],[282,"cognitive approach 认知取向"],[130,"qualitative insights 定性见解"],[144,"qualitative analysis 定性分析"],[169,"qualitative research methods 定性研究方法"],[158,"emotional marketing 情感营销"],[171,"emotional loyalty 情感忠诚"],[177,"emotional loyalty 情感忠诚"],[2,"public perception 公众看法"],[168,"perception of a product’s features 对产品特性的认识"],[10,"underlying reason 深层原因"],[81,"underlying relationship 潜在联系"],[79,"ultimate achievement 最高成就"],[100,"ultimate battery 终极电池"],[116,"entail a huge political risk 带来巨大的政治风险"],[271,"participation would entail … 参与会涉及……"],[122,"attitudinal scale 态度量表"],[165,"attitudinal loyalty 态度忠诚"],[126,"interplay between A and B 两者相互作用"],[136,"interplay of A and B 两者相互作用"],[145,"regression analysis 回归分析，看到 predict 想到预测"],[161,"regression analysis 回归分析"],[160,"demographic variables 人口统计变量，看年龄和收入"],[179,"demographic variables 人口统计变量，看收入和教育"],[201,"literature review 文献综述"],[298,"peer review 同行评审"],[207,"without proper citation → plagiarism 未规范引用，构成抄袭"],[248,"rules about plagiarism 关于剽窃的规则"],[208,"monopolistic approach 垄断性做法"],[244,"monopolistic manufacturer 垄断厂商"],[209,"latent traits 潜在特征"],[241,"latent meaning 隐含意义，与 overt（明显的）相对"],[212,"intangible value 无形价值"],[240,"intangible assets 无形资产，如商誉、专利"],[214,"on the heels of 紧随……之后"],[245,"on the heels of the police 紧跟在警察后面"],[215,"various merchandise 各种商品"],[243,"merchandise can circulate 商品可以流通"],[216,"unauthorized use 未经许可使用"],[252,"unauthorized use 未经许可使用"],[4,"prior to formal education 在正规教育之前"],[7,"be characterized by 以……为特点"],[16,"be attributed to 归因于"],[19,"be integrated into 融入……"],[23,"be allocated to 被分配到……"],[27,"It is presumed that … 据推测……"],[34,"address the problem 解决问题"],[38,"be synonymous with 与……同义"],[54,"in the foreseeable future 在可预见的未来"],[106,"subject to 受……限制"],[159,"correlation between A and B 两者之间的相关性"],[226,"reach a unanimous verdict 达成一致裁决"],[229,"tentative agreement 初步协议"],[261,"copyright and patent infringement 侵犯版权和专利权"],[299,"formulate a hypothesis 提出假设"]]);
@@ -1154,12 +1162,13 @@ function render(){
  const body=put(questions,'div','','oneQuestion');
  const footer=put(questions,'footer','','recControls');
  const back=action(footer,'上一题',()=>step(-1));
- const skip=action(footer,'下一篇',()=>step(1));
+ const skip=action(footer,randomActive?'再抽一篇':'下一篇',()=>randomActive?randomArticle():step(1));
  const forward=action(footer,'下一题 →',()=>index===4?reviewFirst():step(1),'primary');
  let index=positions[at]??0;
  function step(dir){
   const n=index+dir;
   if(n<0||n>4){
+   randomActive=false;randomOrder=[];
    const dest=at+dir;
    if(!themes[dest])return;
    positions[dest]=dir>0?0:4;go(dest);
@@ -1178,7 +1187,7 @@ function render(){
   answerCard(answer,n);
   back.textContent=n===0&&at>0?'← 上一篇':'上一题';
   back.disabled=n===0&&at===0;
-  skip.hidden=n!==4||at===themes.length-1;
+  skip.hidden=n!==4||(!randomActive&&at===themes.length-1);
   forward.textContent=n===4?(saved.length===5?'再测一次':saved.length?'继续自测':'整篇自测'):'下一题 →';
  }
  rows.forEach((_,j)=>action(pager,String(j+1),()=>display(j)));
@@ -1278,5 +1287,26 @@ refresh()
  };
  document.querySelectorAll('.studyTabs [data-kind],#fastTab').forEach(b=>b.addEventListener('click',()=>{pane.hidden=true;tab.setAttribute('aria-pressed','false');syncTabs()}));
  syncTabs()
+})();
+
+;(()=>{
+ const head=document.querySelector('.studyTitle');
+ const open=document.createElement('button');open.id='lastHourBtn';open.textContent='考前一小时';open.setAttribute('aria-haspopup','dialog');head.querySelector('h1').after(open);
+ const d=addNode(document.body,'dialog','');d.id='lastHour';d.setAttribute('aria-label','考前一小时');
+ const h=addNode(d,'header','');addNode(h,'b','考前一小时');addNode(h,'button','关闭').onclick=()=>d.close();
+ open.onclick=()=>d.showModal();
+ function part(title,tip,pairs,after){
+  const sec=addNode(d,'details','');addNode(sec,'summary',title);
+  addNode(sec,'p',tip);
+  for(const line of pairs.split('|')){
+   const [en,cn]=line.split('~'),row=addNode(sec,'div','','hourPair');
+   wireWords(addNode(row,'span',en));addNode(row,'span',cn)
+  }
+  addNode(sec,'p',after);return sec
+ }
+ part('30 分钟 · 阅读理解（30 分）','三篇中有两篇来自平台。用「随机一篇」看大意和五个正确答案，再自测。遇到陌生文章，先读题，带着关键词回原文定位。','What do we learn …?~我们了解到什么？|What can we infer …?~我们能推断出什么？|What does the author suggest …?~作者建议什么？|What accounts for …?~什么导致了……？|What does the author imply …?~作者暗示了什么？|What is the finding …?~研究发现是什么？','留意 but、however、yet 后的转折。核对选项有没有偷换主语、否定或程度，再找与原文意思相同的表达。').open=true;
+ part('10 分钟 · 词汇（10 分）','只看平台第 1～15 套。先遮住右边的中文，试着回想这些重复出现过的答案。','cognitive~认知的|qualitative~定性的|emotional~情感的|underlying~潜在的、根本的|perception~感知、看法|regression~回归|demographic~人口统计的|intangible~无形的|latent~潜在的|plagiarism~抄袭、剽窃|unauthorized~未经授权的|entail~涉及、必然需要','熟悉的词也可能是干扰项。看空格前后的搭配，例如 regression analysis（回归分析）、intangible assets（无形资产）。');
+ part('15 分钟 · 翻译（15 分）','汉译英 10 分，重点回想 Unit 1～6 Part III 后的翻译练习。看中文，试着把下面的句型说出来。','This study aims to …~本研究旨在……|The results indicate that …~结果表明……|As shown in Figure 3, …~如图 3 所示，……|A has a significant impact on B.~A 对 B 有显著影响。|be consistent with~与……一致|play an important role in~在……中发挥重要作用|To further improve …~为了进一步提高……','英译汉 5 分，范围是 Unit 1～6 Part I。长句先找主谓宾，再补修饰语。遇到生词先看上下文，别漏掉否定、时间和条件。');
+ part('5 分钟 · 写作（20 分）','回想三段模板，按题目把同一个动名词短语填到两处。字数要求为 150～180 词。','managing time~时间管理|learning independently~自主学习|managing stress~压力管理|maintaining a healthy lifestyle~保持健康的生活方式|working in a team~团队合作|planning our careers~职业规划','按顺序回想：First of all → Secondly → When we face difficulties → Last but not least → In this way → In conclusion。');
 })();
 </script>

@@ -563,3 +563,16 @@ body:has(#mock[open]){overflow:hidden}
 #essayPane .essaySwap summary{cursor:pointer;font-weight:600}
 #essayPane .essaySwap p{margin:6px 0}
 #essayPane .essaySwap p:first-of-type{color:var(--text-secondary)}
+
+.studyTitle #lastHourBtn{margin-left:auto;width:auto;padding:0 15px;font:600 14px system-ui;border-radius:22px;border:1px solid var(--border);background:var(--surface-solid);color:var(--blue)}
+#lastHour{width:min(92vw,610px);box-sizing:border-box;max-height:84vh;max-height:84dvh;margin:auto;padding:0 18px 18px;border:1px solid var(--border);border-radius:20px;background:var(--bg);color:var(--text);overflow:auto;overscroll-behavior:contain;font:16px/1.65 system-ui}
+#lastHour::backdrop{background:#10233980}
+#lastHour header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:14px 0}
+#lastHour button{margin:0;padding:6px 12px;width:auto;font-size:14px}
+#lastHour details{padding:12px 0;border-top:1px solid var(--border)}
+#lastHour summary{font-weight:650;cursor:pointer;color:var(--blue)}
+#lastHour p{margin:8px 0}
+#lastHour .hourPair{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border)}
+#lastHour .hourPair span:last-child{text-align:right;font-size:14px;color:var(--text-secondary)}
+#recallView .oneBar select{flex:1;min-width:0}
+@media(max-width:580px){#recallView .oneBar{display:grid;grid-template-columns:repeat(3,1fr)}#recallView .oneBar select{grid-column:1/-1;width:100%;max-width:100%}#recallView .oneBar button{margin:0;width:100%}}
