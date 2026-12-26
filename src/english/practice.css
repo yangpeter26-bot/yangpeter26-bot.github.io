@@ -549,3 +549,17 @@ body:has(#mock[open]){overflow:hidden}
 #recallView .gistReview footer{display:flex;gap:8px;justify-content:space-between}
 #recallView .gistReview button{margin:0;padding:10px 14px;width:auto}
 @media(max-width:480px){#recallView .studyQuestions .recControls button{padding:10px 9px;font-size:14px}}
+
+#wordPopup{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,91vw);max-height:75vh;max-height:75dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg,#fff);color:var(--text,#183440);border:1px solid var(--border,#ddd);box-shadow:0 20px 80px #0003;border-radius:20px;padding:22px;font:16px/1.65 system-ui;overflow-wrap:anywhere}
+#wordPopup::backdrop{background:#0c1d2c70}
+#wordPopup strong{font-size:25px;line-height:1.35}
+#wordPopup button{display:inline-block;width:auto;min-width:36px;min-height:36px;margin:0;padding:4px 10px;background:var(--surface-solid,#e5efed);color:inherit;border:1px solid var(--border,#ddd);border-radius:12px;font-size:14px;cursor:pointer}
+#wordPopup .wdClose{float:right;font-size:21px;line-height:1;margin-left:6px}
+#wordPopup .wdSound{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;margin-top:6px}
+#wordPopup .wdUse{padding:10px 12px;background:#12a78b20;border-radius:10px;margin:14px 0}
+#wordPopup ul{padding:0;margin:12px 0 0;list-style:none}
+#wordPopup li{padding:7px 0;border-top:1px solid var(--border,#ddd)}
+#essayPane .essaySwap{padding:12px;background:var(--surface);border-radius:14px}
+#essayPane .essaySwap summary{cursor:pointer;font-weight:600}
+#essayPane .essaySwap p{margin:6px 0}
+#essayPane .essaySwap p:first-of-type{color:var(--text-secondary)}
