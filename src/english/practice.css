@@ -522,3 +522,9 @@ body:has(#mock[open]){overflow:hidden}
 #recallView .readLeft>details{max-height:44dvh}
 @media(max-width:899px){#recallView .readLeft>details{max-height:28dvh}}
 .gist.isShort li:not(.isHere){display:none}
+
+#cramBox,.cramCue{display:block;padding:12px 15px;border-left:3px solid #17998a;background:rgba(24,155,140,.08);border-radius:8px;margin:12px 0;font:16px/1.65 system-ui;overflow-wrap:anywhere}
+#cramBox:empty{display:none}
+#cramBox summary{cursor:pointer;font-size:14px}
+#cramBox p{margin:5px 0}
+#cramBox b{display:block;margin-top:8px}
