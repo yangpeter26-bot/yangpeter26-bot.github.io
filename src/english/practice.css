@@ -536,3 +536,16 @@ body:has(#mock[open]){overflow:hidden}
 #quickFive button{padding:10px 18px;border-radius:12px;margin-right:10px}
 #quickFive .more{float:right;background:transparent;color:inherit;padding:0;border:0;font-size:14px}
 #quickFive .advance{background:#116960;color:white}
+
+.studyTabs,#study .studyTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#essayPane:not([hidden])~:is(#tiny,main,#practice,#listenModes,#quickFive){display:none!important}
+#essayPane:not([hidden]){display:block;max-width:740px;margin:18px auto;padding:0 12px;line-height:1.8;color:var(--text)}
+#essayPane select,#essayPane textarea{width:100%;max-width:100%;box-sizing:border-box;background:var(--surface);color:inherit;border:1px solid var(--border);padding:12px;border-radius:12px;font:16px/1.55 system-ui}
+#essayPane p{font:17px/1.8 system-ui;margin:14px 0}
+#essayPane mark{color:inherit;background:#19b59f30;font-weight:650}
+#essayPane button,#listenModes button{margin:0;padding:9px 14px;border-radius:12px;font-size:15px}
+#essayPane .ewRow,#listenModes:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#essayPane .ewOn,#listenModes .ewOn{background:var(--text);color:var(--bg)}
+#essayPane small{display:block;margin-top:12px;line-height:1.6}
+#essayPane textarea{resize:vertical}
+#themeSwitch{margin-left:auto}

@@ -1,4 +1,4 @@
-<section hidden id="quickFive"></section><section id="tiny"><button type="button" id="againTopics" title="打乱主题，组内顺序不变">再练一轮</button><details id="toc"><summary>目录 <small id="tocTotal"></small></summary><small>✓ 已练　○ 未练　蓝框为当前题</small><br><small id="legacyMsg" hidden>旧版速记只记位置，灰色问号表示旧进度内没有逐题记录。</small><input type="search" id="tocSearch" placeholder="搜索主题、套号或关键词" aria-label="搜索听力目录"><nav id="tocRows"></nav></details><small id="miniCount" style="display:block;clear:both"></small><div id="miniCard"></div></section><section id="practice" style="background:var(--surface);line-height:1.6">
+<section id="essayPane" hidden></section><nav id="listenModes" hidden><button class="ewOn" aria-current="page" onclick="document.getElementById('taskCard').scrollIntoView()">听力练习</button><button id="mockOpen" aria-haspopup="dialog" title="听力模考">听力模考</button></nav><section hidden id="quickFive"></section><section id="tiny"><button type="button" id="againTopics" title="打乱主题，组内顺序不变">再练一轮</button><details id="toc"><summary>目录 <small id="tocTotal"></small></summary><small>✓ 已练　○ 未练　蓝框为当前题</small><br><small id="legacyMsg" hidden>旧版速记只记位置，灰色问号表示旧进度内没有逐题记录。</small><input type="search" id="tocSearch" placeholder="搜索主题、套号或关键词" aria-label="搜索听力目录"><nav id="tocRows"></nav></details><small id="miniCount" style="display:block;clear:both"></small><div id="miniCard"></div></section><section id="practice" style="background:var(--surface);line-height:1.6">
 <aside id="recallView" hidden></aside><header class="tools"><button id="recallOpen" hidden></button><select hidden id=k aria-label="题型"><option>词汇<option>阅读<option value=在线>听力<option>翻译</select><select id=d aria-label="练习范围"><option value=0>全部</option></select><button id="randomBtn" onclick="start(true)">随机</button><button onclick="d.value=0;start(true,true)">错题</button>
 <button id="returnNormal" hidden onclick="mode='normal';resume()">返回顺序练习</button><button id="moreToggle" aria-expanded="false" aria-controls="studyMore" onclick="studyMore.hidden=!studyMore.hidden;this.setAttribute('aria-expanded',String(!studyMore.hidden))">更多</button></header>
 <aside id="studyMore" hidden><small id=stats></small><br><small id=saved></small>
@@ -82,7 +82,7 @@ for(let g of filters){
 }
 function syncTabs(){
  const easy=document.querySelector('#tiny').parentElement.classList.contains('easy');
- fastTab.setAttribute('aria-pressed',String(easy));
+ document.getElementById('listenModes').hidden=easy||k.value!=='在线';fastTab.setAttribute('aria-pressed',String(easy));
  
  document.querySelectorAll('[data-kind]').forEach(t=>t.setAttribute('aria-pressed',String(!easy&&t.dataset.kind===k.value)));
 }
@@ -1117,5 +1117,65 @@ refresh()
  const kind=btn.dataset.kind;card.hidden=true;if(cards[kind])paint(kind)
  });
  if(cards[k.value]&&!document.getElementById('recallView').parentElement.hidden&&getComputedStyle(document.getElementById('recallView').parentElement).display!=='none')paint(k.value)
+})();
+
+;(()=>{
+ const raw="As graduate students, we face many challenges in our study and daily life. Therefore, [主题] is becoming increasingly important. It can not only help us improve ourselves but also prepare us for our future careers.\n\nThere are several ways to achieve this goal. First of all, we should make a clear plan and make good use of our time. Secondly, it is necessary for us to develop good habits and keep learning new things. When we face difficulties, we should keep a positive attitude and ask others for help. Last but not least, we should put what we have learned into practice. In this way, we can improve our abilities and make continuous progress.\n\nIn conclusion, [主题] plays an important role in our personal development. Although it may take time and effort, I believe that as long as we keep trying, we can overcome difficulties, achieve our goals and create a better future for ourselves.";
+ const topics=[
+ ['time management','时间管理','How can graduate students manage their time effectively?'],
+ ['independent learning','自主学习','How can graduate students become independent learners?'],
+ ['stress management','压力管理','How can graduate students deal with stress in daily life?'],
+ ['maintaining a healthy lifestyle','保持健康的生活方式','How can graduate students stay healthy during their studies?'],
+ ['teamwork','团队合作','How can graduate students improve teamwork in research projects?'],
+ ['career planning','职业规划','How can graduate students prepare for their future careers?']
+ ];
+ const zh=['作为研究生，我们在学习和日常生活中面临许多挑战。','因此，@正变得越来越重要。','它不仅能帮助我们提升自己，还能让我们为未来的职业生涯做好准备。','实现这一目标有几种方法。','首先，我们应该制订清晰的计划，充分利用时间。','其次，我们有必要养成好习惯，不断学习新事物。','遇到困难时，我们应该保持积极的态度，向他人求助。','最后同样重要的是，我们应该把所学付诸实践。','这样，我们就能提高能力，不断进步。','总之，@在个人发展中起着重要作用。','虽然这可能需要时间和精力，但我相信只要坚持尝试，我们就能克服困难，实现目标，为自己创造更美好的未来。'];
+ const pane=document.getElementById('essayPane'),tab=document.getElementById('essayTab');
+ const el=addNode;
+ function button(p,t,fn,on=false){const b=el(p,'button',t,on?'ewOn':'');b.onclick=fn;return b}
+ const sel=el(pane,'select','');sel.setAttribute('aria-label','作文练习题');
+ topics.forEach(([en,cn],i)=>sel.add(new Option(cn+' · '+en,i)));
+ const prompt=el(pane,'small',''),bar=el(pane,'div','','ewRow'),area=el(pane,'div','');
+ let index=0,practice=false;
+ const drafts={};
+ sel.onchange=()=>{index=0;render()};
+ function render(){
+ const [en,cn,title]=topics[sel.selectedIndex],essay=raw.replaceAll('[主题]',en),sentences=essay.match(/[^.]+\./g).map(t=>t.trim());
+ prompt.textContent=title+'　·　'+essay.split(/\s+/).length+' 词';
+ bar.replaceChildren();area.replaceChildren();
+ button(bar,'看模板',()=>{practice=false;render()},!practice);
+ button(bar,'逐句默写',()=>{practice=true;render()},practice);
+ if(!practice){
+ for(const para of raw.split('\n\n')){
+ const p=el(area,'p','');para.split('[主题]').forEach((part,i)=>{if(i)el(p,'mark',en);p.append(part)})
+ }
+ el(area,'small','考场上把第二段的一条建议换成与题目相关的具体做法。');return
+ }
+ const target=sentences[index],id=sel.value+'-'+index;
+ el(area,'small',['开头','主体','结尾'][index<3?0:index<9?1:2]+'　·　第 '+(index+1)+' / 11 句');
+ el(area,'p',zh[index].replace('@',cn));
+ const input=el(area,'textarea','');input.rows=4;input.placeholder='凭记忆写英文，忽略大小写和标点';input.setAttribute('aria-label','英文默写');input.value=drafts[id]||'';
+ const controls=el(area,'div','','ewRow'),feedback=el(area,'p','');feedback.setAttribute('aria-live','polite');
+ input.oninput=()=>{drafts[id]=input.value;feedback.textContent=''};
+ const words=t=>t.toLowerCase().match(/[a-z]+/g)||[];
+ button(controls,'核对',()=>{
+ const a=words(input.value),b=words(target);
+ if(!a.length){feedback.textContent='先试写几个词，或者点「提示」。';return}
+ let i=0;while(i<b.length&&a[i]===b[i])i++;
+ feedback.textContent=i===b.length?(a.length===i?'这句记住了！':'句末多了几个词。'):'从第 '+(i+1)+' 个词开始再想想，应为 '+b.slice(i,i+3).join(' ')+' …'
+ },true);
+ button(controls,'提示',()=>feedback.textContent=target.split(' ').slice(0,3).join(' ')+' …');
+ button(controls,'看原句',()=>feedback.textContent=target);
+ const foot=el(area,'div','','ewRow');
+ button(foot,'上一句',()=>{index--;render()}).disabled=index===0;
+ button(foot,index===10?'再练一轮':'下一句 →',()=>{if(index===10)for(let i=0;i<11;i++)delete drafts[sel.value+'-'+i];index=(index+1)%11;render()},true)
+ }
+ tab.onclick=()=>{
+ pane.hidden=false;document.getElementById('quickFive').hidden=true;
+ document.querySelectorAll('.studyTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+ if(!area.children.length)render();window.scrollTo(0,0)
+ };
+ document.querySelectorAll('.studyTabs [data-kind],#fastTab').forEach(b=>b.addEventListener('click',()=>{pane.hidden=true;tab.setAttribute('aria-pressed','false');syncTabs()}));
+ syncTabs()
 })();
 </script>
