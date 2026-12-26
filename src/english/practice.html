@@ -1223,12 +1223,12 @@ refresh()
 ;(()=>{
  const raw="As graduate students, we face many challenges in our study and daily life. Therefore, [主题] is becoming increasingly important. It can not only help us improve ourselves but also prepare us for our future careers.\n\nThere are several ways to achieve this goal. First of all, we should make a clear plan and make good use of our time. Secondly, it is necessary for us to develop good habits and keep learning new things. When we face difficulties, we should keep a positive attitude and ask others for help. Last but not least, we should put what we have learned into practice. In this way, we can improve our abilities and make continuous progress.\n\nIn conclusion, [主题] plays an important role in our personal development. Although it may take time and effort, I believe that as long as we keep trying, we can overcome difficulties, achieve our goals and create a better future for ourselves.";
  const topics=[
- ['time management','时间管理','How can graduate students manage their time effectively?'],
- ['independent learning','自主学习','How can graduate students become independent learners?'],
- ['stress management','压力管理','How can graduate students deal with stress in daily life?'],
- ['maintaining a healthy lifestyle','保持健康的生活方式','How can graduate students stay healthy during their studies?'],
- ['teamwork','团队合作','How can graduate students improve teamwork in research projects?'],
- ['career planning','职业规划','How can graduate students prepare for their future careers?']
+ ['managing time','时间管理','How can graduate students manage their time effectively?'],
+ ['learning independently','自主学习','How can graduate students learn independently?'],
+ ['managing stress','压力管理','How can graduate students manage stress in daily life?'],
+ ['maintaining a healthy lifestyle','保持健康的生活方式','How can graduate students maintain a healthy lifestyle?'],
+ ['working in a team','团队合作','How can graduate students work well in a team?'],
+ ['planning our careers','职业规划','How can we plan our careers as graduate students?']
  ];
  const zh=['作为研究生，我们在学习和日常生活中面临许多挑战。','因此，@正变得越来越重要。','它不仅能帮助我们提升自己，还能让我们为未来的职业生涯做好准备。','实现这一目标有几种方法。','首先，我们应该制订清晰的计划，充分利用时间。','其次，我们有必要养成好习惯，不断学习新事物。','遇到困难时，我们应该保持积极的态度，向他人求助。','最后同样重要的是，我们应该把所学付诸实践。','这样，我们就能提高能力，不断进步。','总之，@在个人发展中起着重要作用。','虽然这可能需要时间和精力，但我相信只要坚持尝试，我们就能克服困难，实现目标，为自己创造更美好的未来。'];
  const pane=document.getElementById('essayPane'),tab=document.getElementById('essayTab');
@@ -1250,19 +1250,6 @@ refresh()
  for(const para of raw.split('\n\n')){
  const p=el(area,'p','');para.split('[主题]').forEach((part,i)=>{if(i)el(p,'mark',en);p.append(part)})
  }
-const tips=[
- ['First of all, we should list our tasks every Sunday evening and schedule the most urgent ones first.','首先，我们应该每周日晚上列出任务，优先安排最紧急的事。'],
- ['First of all, we should read one research paper each week and summarize it in our own words.','首先，我们应该每周读一篇论文，用自己的话概括内容。'],
- ['First of all, we should take a short walk after a long study session to relieve stress.','首先，长时间学习后，我们应该散散步来缓解压力。'],
- ['First of all, we should go to bed at a regular time and exercise for thirty minutes each day.','首先，我们应该按时睡觉，每天锻炼三十分钟。'],
- ['First of all, we should divide the work according to each group member’s strengths.','首先，我们应该根据每位组员的长处分工。'],
- ['First of all, we should read job descriptions and identify the skills we need to develop.','首先，我们应该阅读招聘岗位说明，找出自己需要培养的技能。']
- ];
- const help=el(area,'details','','essaySwap');
- el(help,'summary','怎样写得更切题？看「'+cn+'」示例');
- el(help,'small','第二段中，把下面这句换掉即可，其他句子照常背。');
- el(help,'p',sentences[4]);el(help,'small','可以换成');
- el(help,'p',tips[sel.selectedIndex][0]);el(help,'div',tips[sel.selectedIndex][1]);
  area.querySelectorAll('p').forEach(wireWords);return
  }
  const target=sentences[index],id=sel.value+'-'+index;
